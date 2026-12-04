@@ -183,6 +183,57 @@ window.PilotPaper = (() => {
         url.value = '';
     }
 
+    function readPracticalNote(card) {
+        const value = card.practicalNote;
+        if (card.format !== 'simple' || typeof value !== 'string' ||
+            [...value].length > 250 || /[<>]/u.test(value)) return '';
+        return value.trim();
+    }
+
+    function revealClippedPracticalButton(scroller, toggle) {
+        const bounds = toggle.getBoundingClientRect();
+        const viewport = scroller.getBoundingClientRect();
+        const hidden = bounds.bottom - viewport.bottom;
+        if (bounds.top >= viewport.top && bounds.top < viewport.bottom && hidden > -4) {
+            scroller.scrollTop += hidden + 4;
+        }
+    }
+
+    function mountPracticalNote(parent, scroller, note) {
+        const section = element('div', '', 'pilot-practical-note');
+        section.id = 'pilot-practical-note';
+        section.hidden = true;
+        section.append(element('h3', 'Полезно знать'), element('p', note));
+
+        let closedScrollTop = 0;
+        const toggle = button('Подробнее о свидании', () => {
+            const opening = section.hidden;
+            if (opening) closedScrollTop = scroller.scrollTop;
+            section.hidden = !opening;
+            toggle.setAttribute('aria-expanded', String(opening));
+
+            if (opening) {
+                const viewport = scroller.getBoundingClientRect();
+                const content = section.getBoundingClientRect();
+                const needed = Math.max(0, content.top + Math.min(content.height, 76) - viewport.bottom + 6);
+                const room = toggle.getBoundingClientRect().top - viewport.top - 6;
+                scroller.scrollTop += Math.min(needed, room);
+            } else {
+                scroller.scrollTop = closedScrollTop;
+                revealClippedPracticalButton(scroller, toggle);
+            }
+        });
+        toggle.setAttribute('aria-controls', section.id);
+        toggle.setAttribute('aria-expanded', 'false');
+
+        const actions = element('div', '', 'pilot-entry-actions');
+        actions.append(toggle);
+        parent.append(actions, section);
+        requestAnimationFrame(() => {
+            if (scroller.isConnected && section.hidden) revealClippedPracticalButton(scroller, toggle);
+        });
+    }
+
     function mount(card) {
         const note = document.getElementById('note');
         note.classList.add('pilot-card');
@@ -203,8 +254,10 @@ window.PilotPaper = (() => {
         const previous = document.getElementById('note-text');
         const text = previous.cloneNode(false);
         text.append(paper);
-        if (card.format !== 'simple' || card.filterBudgetCondition) text.tabIndex = 0;
+        const practicalNote = readPracticalNote(card);
+        if (card.format !== 'simple' || card.filterBudgetCondition || practicalNote) text.tabIndex = 0;
         previous.replaceWith(text);
+        if (practicalNote) mountPracticalNote(paper, text, practicalNote);
 
         if (card.details && card.format !== 'simple') {
             const actions = element('div', '', 'pilot-entry-actions');
