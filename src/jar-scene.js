@@ -1,10 +1,7 @@
 /* Camera and meshes are exported from the approved Phase 02C .blend. */
 (() => {
   const assets = 'assets/';
-  const param = new URLSearchParams(location.search);
-  // A and B are review fixtures. Public rendering always uses the selected optical setup.
-  const review = ['127.0.0.1','localhost'].includes(location.hostname) ? param.get('optics') : null;
-  const opticalProfile = review==='a' ? 0 : review==='b' ? 1 : 2;
+  const opticalProfile = 2;
   const vertex = `
     varying vec3 vNormal;
     varying vec3 vLocal;
@@ -181,12 +178,9 @@
   }
 
   async function create(canvas, options={}) {
-    const T=options.three||window.THREE;
+    const T=window.THREE;
     if (!T) throw Error('Three.js r128 unavailable');
     const modern=Number(T.REVISION)>128;
-    const initial=options.initial === true || options.method==='alpha';
-    const physical=options.method==='physical' && modern;
-    const hint=options.quality||param.get('quality')||(param.has('low')?'low':null);
     const winter=Boolean(options.winter);
     const plateAsset=winter?'CHRISTMAS_PLATE.webp':'ROMANTIC_PLATE.webp';
     const convertShader=source=>modern?source.replaceAll('encodings_fragment','colorspace_fragment'):source;
@@ -198,10 +192,10 @@
     const lowMemory=navigator.deviceMemory&&navigator.deviceMemory<=2;
     const software=/swiftshader|llvmpipe|software rasterizer/i.test(gpu);
     const desktopGPU=/apple|amd|radeon|nvidia/i.test(gpu)&&matchMedia('(pointer:fine)').matches&&devicePixelRatio>=2;
-    const quality=Object.hasOwn(qualities,hint)?hint:(lowMemory||software?'low':desktopGPU?'high':'balanced');
+    const quality=lowMemory||software?'low':desktopGPU?'high':'balanced';
     const profile=qualities[quality];
     const resources=[];
-    if(!options.method)document.documentElement.dataset.visualQuality=quality;
+    document.documentElement.dataset.visualQuality=quality;
     try {
       const modelPromise=geometry(T,options.gift?'gift':profile.mesh).then(result => {
         resources.push(...Object.values(result.parts));
@@ -253,8 +247,7 @@
       const backdrop=new T.Mesh(plane,plateMaterial);
       backdrop.frustumCulled=false;
       backdrop.renderOrder=-100;
-      if(physical) scene.add(backdrop);
-      else plateScene.add(backdrop);
+      plateScene.add(backdrop);
       resources.push(plateMaterial,plane);
       const jar=new T.Group();
       jar.position.fromArray(meta.jar);
@@ -386,17 +379,6 @@
       const uSize=new T.Vector2(1,1);
       if(options.gift) {
         glass=wrapping;
-      } else if(physical) {
-        glass=new T.MeshPhysicalMaterial({color:0xfff1f5,roughness:.064,metalness:0,
-          transmission:1,thickness:.13,ior:1.46,attenuationDistance:2.5,
-          attenuationColor:new T.Color(0xf0cede),clearcoat:.16,envMapIntensity:.7,side:T.FrontSide});
-        renderer.transmissionResolutionScale=.9;
-      } else if(initial) {
-        glass=new T.MeshPhysicalMaterial({
-          color:0xffe7ee,transparent:true,opacity:.29,roughness:.11,
-          metalness:.18,clearcoat:.76,envMapIntensity:1.4,depthWrite:false,side:T.FrontSide,
-        });
-        if(!modern) glass.color.convertSRGBToLinear();
       } else {
         target=new T.WebGLRenderTarget(1,1,{
           minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true,
@@ -415,7 +397,6 @@
       const initialRoot=jar.position.clone();
       const initialLid=lid.position.clone();
       let frames=0;
-      let stats={calls:0,triangles:0,frames:0};
       let disposed=false, sized=false;
       let box=null, opticalPose='', resizeKey='', needsTransmission=true;
 
@@ -455,7 +436,7 @@
       function pass(destination) {
         renderer.setRenderTarget(destination);
         renderer.clear(true,true,true);
-        if(!physical)renderer.render(plateScene,ortho);
+        renderer.render(plateScene,ortho);
         renderer.render(scene,camera);
       }
 
@@ -491,7 +472,6 @@
         pass(null);
         notes.visible=true;
         frames++;
-        stats={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,frames};
       }
 
       const lidBounds=new T.Box3();
@@ -600,11 +580,9 @@
         shell.visible=true;
       }
       return {resize,render,setPose,projectScroll,hit,dispose,
-        lidBounds:()=>{const bounds=projectLid();return {min:bounds.min.toArray(),max:bounds.max.toArray()};},
-        stats:()=>({...stats,geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures,
-          quality, framebuffer:dimensions.toArray(),refraction:target?[target.width,target.height]:null}),
-        syncBounds:()=>{box=canvas.getBoundingClientRect();},
-        context:()=>renderer.getContext()};
+        // Cached 2.1.1 scene controllers also read this readiness counter.
+        stats:()=>({frames}),
+        syncBounds:()=>{box=canvas.getBoundingClientRect();}};
     } catch (error) {
       resources.forEach(resource => resource.dispose());
       renderer.dispose();

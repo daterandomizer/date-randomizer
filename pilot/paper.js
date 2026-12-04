@@ -1,7 +1,8 @@
 'use strict';
 
 window.PilotPaper = (() => {
-    const {element, button} = PilotGames;
+    if (!window.PilotGames) return null;
+    const {element, button} = window.PilotGames;
     let game;
     let paper;
     let sheet;
@@ -182,7 +183,7 @@ window.PilotPaper = (() => {
         url.value = '';
     }
 
-    function mount(card, preview) {
+    function mount(card) {
         const note = document.getElementById('note');
         note.classList.add('pilot-card');
         note.dataset.pilotId = card.pilotId;
@@ -196,10 +197,13 @@ window.PilotPaper = (() => {
         for (const hint of card.hints) hints.append(element('li', hint));
         paper = element('div', '', 'pilot-paper');
         paper.append(title, summary, hints);
+        if (card.filterBudgetCondition) {
+            paper.append(element('p',card.filterBudgetCondition,'pilot-filter-budget'));
+        }
         const previous = document.getElementById('note-text');
         const text = previous.cloneNode(false);
         text.append(paper);
-        if (card.format !== 'simple') text.tabIndex = 0;
+        if (card.format !== 'simple' || card.filterBudgetCondition) text.tabIndex = 0;
         previous.replaceWith(text);
 
         if (card.details && card.format !== 'simple') {
@@ -216,7 +220,6 @@ window.PilotPaper = (() => {
             paper.append(actions);
         }
         document.getElementById('pilot-close').classList.remove('hidden');
-        if (preview) note.scrollTop = 0;
     }
 
     return {clear, mount, allowDiscard, hasProgress};

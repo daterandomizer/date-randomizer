@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" href="data:,">
-    <meta name="application-version" content="2.1.1">
+    <meta name="application-version" content="2.2.0">
     <title>Рандомайзер Свиданий</title>
     <style>
         html, body { background-color:#fff7f9 }
@@ -27,10 +27,11 @@
         #launch-screen[hidden] {display:none}
         @media(prefers-reduced-motion:reduce){#launch-screen{transition:none}#launch-screen svg{animation:none}}
     </style>
-    <script src="pilot/season.js?v=2.1.1"></script>
+    <script src="pilot/season.js?v=2.1.1" integrity="sha384-EIG774YGgeO+HjTVC68asVeO75RxwLvbhuK7wOIE0W3syUnUeK22jYE1kCoV0ByY"></script>
+    <script src="filters/model.js?v=220-80196e57b809" integrity="sha384-IKlKyAcBJmg3E/nnEDMB6kkupkptPdSP9cW2ctX2EltFx4UR2Fh79saNvAWsCved"></script>
     <script>
         (function () {
-            var on = Seasonal.inSeason();
+            var on = window.Seasonal?.inSeason() ?? false;
             window.NY_THEME = on;
             if (on) document.documentElement.classList.add('theme-newyear');
             window.launchArt = on
@@ -52,18 +53,19 @@
             if (notice) notice.hidden = true;
         });
     </script>
-    <link rel="stylesheet" href="src/surfaces.css">
-    <link rel="stylesheet" href="src/optical.css">
-    <script src="src/jar-scene.js?v=201i3" defer></script>
-    <script src="src/experience.js?v=2.1.1" defer></script>
-    <link rel="stylesheet" href="src/motion.css?v=201i2">
-    <link rel="stylesheet" href="src/color.css">
-    <link rel="stylesheet" href="src/winter.css">
-    <link rel="stylesheet" href="src/liquid.css">
-    <link rel="stylesheet" href="src/atmosphere.css?v=201i3">
-    <link rel="stylesheet" href="pilot/paper.css?v=2.1.1">
-    <script src="src/atmosphere.js" defer></script>
-    <script src="src/motion-system.js?v=201i2" defer></script>
+    <link rel="stylesheet" href="src/surfaces.css" integrity="sha384-+lrev0FvnFHW0NcBJXZ1ZA5Zs2V57GlFmMGr+wzTIkbO4wLyFM3qnklNBa6Li3EA">
+    <link rel="stylesheet" href="src/optical.css" integrity="sha384-rsCnqxWKlKdeMDwdxVyKpllEwa+iVqGO+9qoYZXL/6a2Y19wYB3BSv6YehLJVmf0">
+    <script src="src/jar-scene.js?v=220-87d6f8365938" integrity="sha384-4liiwQAXesEwLT16gQseepczjWijIEqdDPFYMQDV7qrOEc06nh9WcZ7srtIvqLK6" defer></script>
+    <script src="src/experience.js?v=220-d3f8da0a5f82" integrity="sha384-QfAQacpDYn9PyOOBuCPGM619ceTZLAmBpsE1pqCJq1kqM5GHI0QeW+AwjriGPp+A" defer></script>
+    <link rel="stylesheet" href="src/motion.css?v=201i2" integrity="sha384-0XMkeopHlSJT5L26DOxRcYCaWSpfUF934iDNfVNyhBOSid5eCbi+NP2+uWSnoPwx">
+    <link rel="stylesheet" href="src/color.css" integrity="sha384-Ffew4XRb9mqeULvFuOjjnVuUynuO/TMdBelJFXXCv3F2eQJ9nc7Gx1w1cyrv16Kf">
+    <link rel="stylesheet" href="src/winter.css" integrity="sha384-Lecuzi/SAsnRuvzWQ9YmO3YW3zlc7U6XuUTD2vAIfCeQkusEnHOl97NiGS1wESOm">
+    <link rel="stylesheet" href="src/liquid.css" integrity="sha384-IrJC8gPP1nimszD37LNYghz4j4rZCGywQqLV0fpFqMEN6kMuemohsVWuAFztlvEr">
+    <link rel="stylesheet" href="src/atmosphere.css?v=201i3" integrity="sha384-XPdjPiix+mOaTxvRdyCX6OfRuIvrIHmw9rvljtEFkVYmx9MtJ0tWCNsP8vIvO3Qx">
+    <link rel="stylesheet" href="pilot/paper.css?v=2.1.1" integrity="sha384-eXKSpXEFm24XotvIeC8DCyWgqSRFijRLriU8QF6vcdodWrQibTCyvHXCYUPQo8PF">
+    <script src="src/atmosphere.js?v=220-8d078115d902" integrity="sha384-Can2T6PcxbECPiYuf+hIG/EsXKk/k7I1ogy5zBC0I6xFOHepYZAJ+VLjC2PlEPWt" defer></script>
+    <script src="src/motion-system.js?v=220-b312a6406535" integrity="sha384-vnF7x0PU9T/CAg0nzUwGDSt4kPmyqqvaSBZzDAoJwYtzZADFTH/PAsJyhbbOLmVe" defer></script>
+    <link rel="stylesheet" href="filters/panel.css?v=220-7ea9cbcaf109" integrity="sha384-GvStSSbJKBzAVs3EpcuFJ1kf1F+N4i1HVeRcRiQb5r+ALbcTkQnNH/XVqoNGNulR">
 </head>
 <body>
     <div id="launch-screen" role="status" aria-label="Загрузка Date Randomizer">
@@ -86,14 +88,18 @@
             clearTimeout(launchWatchdog);
             screen.setAttribute('inert','');
             screen.setAttribute('aria-hidden','true');
-            performance.mark('dr-first-action');
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) screen.hidden = true;
             else {
                 screen.addEventListener('transitionend', () => { screen.hidden = true; }, {once:true});
                 setTimeout(() => { screen.hidden = true; }, 450);
             }
         }
-        const launchWatchdog = setTimeout(revealApplication, 12000);
+        const launchWaitMessage = 'Коллекция ещё загружается. Проверьте соединение или дождитесь запуска.';
+        const launchWatchdog = setTimeout(() => {
+            const status = document.getElementById('operation-status');
+            if (document.querySelector('.container')?.inert && status) status.textContent = launchWaitMessage;
+            revealApplication();
+        },12000);
         requestAnimationFrame(() => requestAnimationFrame(() => {
             try { window.Telegram?.WebApp?.ready?.(); } catch (_) {}
         }));
@@ -159,7 +165,7 @@
 
     <div class="offline-notice" id="operation-status" role="status" aria-atomic="true"></div>
 
-    <div class="container">
+    <div class="container" inert>
         <div class="atmosphere" aria-hidden="true">
             <canvas></canvas>
             <i class="garland-light"></i><i class="garland-light"></i><i class="garland-light"></i>
@@ -185,70 +191,7 @@
                     </button>
                     <span id="filter-count" role="status" aria-live="polite"></span>
                 </div>
-                <dialog class="filters" id="preset-filters" aria-labelledby="filter-title">
-                    <div class="filters-grip" aria-hidden="true"></div>
-                    <header class="optical-sheet-head">
-                        <h2 id="filter-title">Фильтры</h2>
-                        <button id="filters-close" type="button" aria-label="Закрыть фильтры">×</button>
-                    </header>
-                    <noscript><div class="custom-error">Для выбора идей включите JavaScript</div></noscript>
-                    <div class="filter-group">
-                        <label>
-                            <svg class="icon"><use href="#icon-money"/></svg>
-                            <span>Бюджет</span>
-                        </label>
-                        <div class="filter-options">
-                            <button class="filter-btn selected" data-filter="budget" data-value="all">Любой</button>
-                            <button class="filter-btn" data-filter="budget" data-value="free">Без трат</button>
-                            <button class="filter-btn" data-filter="budget" data-value="paid">С тратами</button>
-                        </div>
-                    </div>
 
-                    <div class="filter-group">
-                        <label>
-                            <svg class="icon"><use href="#icon-location"/></svg>
-                            <span>Место</span>
-                        </label>
-                        <div class="filter-options">
-                            <button class="filter-btn selected" data-filter="location" data-value="all">Любое</button>
-                            <button class="filter-btn" data-filter="location" data-value="home">Дома</button>
-                            <button class="filter-btn" data-filter="location" data-value="outdoor">На улице</button>
-                        </div>
-                    </div>
-
-                    <div class="filter-group season-group">
-                        <label>
-                            <svg class="icon"><use href="#icon-weather"/></svg>
-                            <span>Время года</span>
-                        </label>
-                        <div class="filter-options">
-                            <button class="filter-btn selected" data-filter="season" data-value="all">Любое</button>
-                            <button class="filter-btn" data-filter="season" data-value="spring">Весна</button>
-                            <button class="filter-btn" data-filter="season" data-value="summer">Лето</button>
-                            <button class="filter-btn" data-filter="season" data-value="autumn">Осень</button>
-                            <button class="filter-btn" data-filter="season" data-value="winter">Зима</button>
-                        </div>
-                    </div>
-
-                    <div class="filter-group">
-                        <label>
-                            <svg class="icon"><use href="#icon-star"/></svg>
-                            <span>Настроение</span>
-                        </label>
-                        <div class="filter-options">
-                            <button class="filter-btn selected" data-filter="mood" data-value="all">Любое</button>
-                            <button class="filter-btn" data-filter="mood" data-value="romantic">Романтика</button>
-                            <button class="filter-btn" data-filter="mood" data-value="active">Активное</button>
-                            <button class="filter-btn" data-filter="mood" data-value="cozy">Уютное</button>
-                            <button class="filter-btn" data-filter="mood" data-value="creative">Творчество</button>
-                            <button class="filter-btn" data-filter="mood" data-value="food">Гастрономия</button>
-                        </div>
-                    </div>
-                    <footer class="optical-sheet-foot">
-                        <span id="sheet-count" role="status" aria-live="polite"></span>
-                        <button id="filters-apply" type="button">Показать идеи</button>
-                    </footer>
-                </dialog>
 
                 <div class="jar-container spatial-stage" id="jar-stage">
                     <canvas class="scene-viewport" id="optical-canvas" role="img" aria-label="Трёхмерная банка с записками"></canvas>
@@ -288,7 +231,10 @@
                 <header class="winter-title">
                     <p class="section-brand" lang="en">Date Randomizer</p>
                     <h2>Новый год</h2>
-                    <p><span id="ny-total"></span><br><span id="ny-available" role="status"></span></p>
+                    <div class="filter-holiday-tools">
+                        <p><span id="ny-total"></span><br><span id="ny-available" role="status"></span></p>
+                        <button id="open-holiday-filters" type="button" aria-haspopup="dialog" aria-controls="preset-filters" aria-expanded="false">Фильтры</button>
+                    </div>
                 </header>
                 <div class="randomize-wrap">
                     <button class="randomize-btn ny-draw-btn" type="button" onclick="safe(randomizeNewYear)()">
@@ -362,13 +308,43 @@
             </nav>
 
     <div class="visually-hidden" id="sr-status" role="status" aria-live="polite"></div>
-    <script src="date_ideas.js"></script>
-    <script src="new_year_ideas.js"></script>
-    <script src="pilot/seasonal-cards.js?v=2.1.1"></script>
-    <script src="pilot/games.js?v=2.1.1"></script>
-    <script src="pilot/paper.js?v=2.1.1"></script>
+    <script src="new_year_ideas.js" integrity="sha384-8bNgUAYbhiH3Z1o3LJ9gNWMXUkqtxj5kpJ870CNV+idKa3AGPv41qFV5mJQUNfsN"></script>
+    <dialog class="filters" id="preset-filters" aria-labelledby="filter-title">
+        <div class="filters-grip" aria-hidden="true"></div>
+        <header class="optical-sheet-head">
+            <h2 id="filter-title">Фильтры</h2>
+            <button id="filters-close" type="button" aria-label="Закрыть фильтры">×</button>
+        </header>
+        <div class="filter-scroll">
+            <div id="filter-groups"></div>
+            <details id="filter-advanced">
+                <summary id="filter-advanced-label">Дополнительные условия</summary>
+                <div id="filter-extra-groups"></div>
+            </details>
+            <p class="filter-help" id="filter-duration-help">По верхней границе времени всей встречи.</p>
+        </div>
+        <footer class="optical-sheet-foot">
+            <div class="filter-footer-status">
+                <span id="sheet-count" role="status" aria-live="polite"></span>
+                <button id="filters-reset" type="button" class="filter-text-action">Сбросить</button>
+            </div>
+            <div id="filter-feedback" hidden></div>
+            <div class="filter-confirm">
+                <button id="filters-apply" type="button">Применить</button>
+            </div>
+        </footer>
+    </dialog>
+    <script src="pilot/seasonal-cards.js?v=2.1.1" integrity="sha384-xpq1gXAvtExAH27Ctwdwx+fX+MjR/m+g+zK6cbWi9g39UpkOa6Lc6hDynP+lpZNH"></script>
+    <script src="filters/main-cards.js?v=220-5877bc5f231b" integrity="sha384-t6cpMo5n6d4JA7JRTH3EK8Utnyc74nKIySpDbYhfFqFWUeoZgtEtNOi/mgxNtNAW"></script>
+    <script src="filters/links.js?v=220-5b05dd9be630" integrity="sha384-HPPDmbZ2K4kEPds2seo/JcTEKCYOV6NdwOBFR4EByzSgp4WcaDodLRXb/+ubHSvQ"></script>
+    <script src="filters/panel.js?v=220-669eed009e7a" integrity="sha384-wqmQGhP5FvwEzF5PL0hlqvQLHN40TgveIspEWrYShxZ2MgEMn0DbR4h+76ngCV/P"></script>
+    <script src="pilot/games.js?v=2.1.1" integrity="sha384-xH502rKyh/4RTru3nF8zbJPAF7m19xLH8FNf0fs82dm5PnXGHf5Brbk/kLrdccJt"></script>
+    <script src="pilot/paper.js?v=220-424938e3d8d1" integrity="sha384-fnvjzMln8ftZXiyo42IoP1cPVkpej5rBqUZJE4IT+dXSVMLAZ7fheMGizJiWpENH"></script>
     <script>
         'use strict';
+        const contentReady = Boolean(window.Seasonal && window.DRFilters);
+        const coreReady = () => contentReady && window.DRLinks && window.DRFilterPanel &&
+            window.DRMotion && window.DRExperience && window.PilotPaper && window.PilotGames;
 
         // =====================================================================
         //  ХРАНЕНИЕ: ошибка доступа к localStorage, повреждённый JSON или неверный
@@ -481,7 +457,14 @@
             return out;
         }
 
-        let filters = { budget: 'all', location: 'all', mood: 'all', season: 'all' };
+        const appliedFilters = {preset:{...window.DRFilters?.defaults},newyear:{...window.DRFilters?.defaults}};
+        const filterCatalogs = contentReady ? {
+            preset:(window.DR_FILTER_MAIN || []).map(card => DRFilters.compile(card,'preset')),
+            newyear:seasonalCards().map(card => DRFilters.compile(card,'newyear')),
+        } : {preset:[],newyear:[]};
+        const mainCards = new Map(filterCatalogs.preset.map(entry => [entry.id,entry.card]));
+        const currentHoliday = new Map(filterCatalogs.newyear.map(entry => [entry.id,entry.card]));
+        const holidayArchive = new Map(getNewYearIdeas().map(idea => [idea.id,idea]));
         let currentMode = 'preset';
         let currentTab = 'main';
         let optical = null;
@@ -503,23 +486,8 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // Базы объявлены через const в отдельных <script>, в window их нет.
-        function ideasByName(name) {
-            try {
-                if (name === 'dateIdeas') return typeof dateIdeas !== 'undefined' ? dateIdeas : null;
-                if (name === 'newYearIdeas') return typeof newYearIdeas !== 'undefined' ? newYearIdeas : null;
-            } catch (e) { /* файл базы не загрузился */ }
-            return null;
-        }
-
-        function getDateIdeas() {
-            const list = ideasByName('dateIdeas');
-            return Array.isArray(list) ? list : [];
-        }
-
         function getNewYearIdeas() {
-            const list = ideasByName('newYearIdeas');
-            return Array.isArray(list) ? list : [];
+            return typeof newYearIdeas !== 'undefined' && Array.isArray(newYearIdeas) ? newYearIdeas : [];
         }
 
         function isNewYearAvailable() {
@@ -530,50 +498,23 @@
             return window.SEASONAL_CARDS || [];
         }
 
-        function seasonalItem(card) {
-            return {key:'n:' + card.id, text:card.title, ny:true, card};
-        }
-
         function isRemoved(id) {
-            return removedIdeas.indexOf(Number(id)) !== -1;
+            return removedIdeas.includes(id);
         }
 
-        // Умеренный детерминированный ГПСЧ (mulberry32) — для ссылки
-        // «скопировать ссылку»: одна и та же ссылка открывает ту же идею.
-        function makeRng(seed) {
-            let a = (seed >>> 0) || 1;
-            a = (a + 0x6D2B79F5) >>> 0;
-            let t = a;
-            t = Math.imul(t ^ (t >>> 15), t | 1);
-            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        function eligibleEntries(kind, date = DRFilters.now()) {
+            return DRFilters.eligible(filterCatalogs[kind],kind,new Set(removedIdeas),date);
         }
 
-        function buildPool(kind, legacy = false) {
-            if (kind === 'custom') {
-                return customIdeas.map((text, index) => ({ key: 'c:' + index, text: text, custom: true }));
-            }
-            if (kind === 'newyear') {
-                if (!legacy) {
-                    const now = new Date();
-                    return seasonalCards().filter(card => Seasonal.available(card,now) && !isRemoved(card.id)).map(seasonalItem);
-                }
-                return getNewYearIdeas()
-                    .filter(idea => idea && !isRemoved(idea.id))
-                    .map(idea => ({
-                        key: 'n:' + idea.id,
-                        text: asString(idea.title, ''),
-                        nyText: asString(idea.text, ''),
-                        ny: true
-                    }));
-            }
-            return getDateIdeas()
-                .filter(idea => idea && !isRemoved(idea.id))
-                .filter(idea => (filters.budget === 'all' || idea.budget === filters.budget) &&
-                                (filters.location === 'all' || idea.location === filters.location) &&
-                                (filters.mood === 'all' || idea.mood === filters.mood) &&
-                                (filters.season === 'all' || idea.season === filters.season))
-                .map(idea => ({ key: 'd:' + idea.id, text: asString(idea.title, '') }));
+        function selectionEntries(kind, selected = appliedFilters[kind], date) {
+            return DRFilters.select(eligibleEntries(kind,date),selected,kind);
+        }
+
+        function buildPool(kind,date) {
+            if (kind === 'custom') return customIdeas.map(text => ({kind,id:null,text}));
+            return selectionEntries(kind,undefined,date).map(entry => ({
+                kind,id:entry.id,text:entry.card.title,card:DRFilters.paper(entry,kind),
+            }));
         }
 
         function haptic(kind) {
@@ -591,11 +532,11 @@
 
 
         function findIdeaById(id) {
-            const base = getDateIdeas().find(i => i && i.id === id);
-            if (base) return { title: asString(base.title, ''), ny: false };
-            const ny = getNewYearIdeas().find(i => i && i.id === id) || seasonalCards().find(i => i.id === id);
-            if (ny) return { title: asString(ny.title, ''), ny: true };
-            return null;
+            const main = mainCards.get(id) || DRLinks.archive().find(idea=>idea.id === id);
+            if (main) return {title:main.title,ny:false};
+            if (DRLinks.historicalMainId(id)) return {title:'Исходная идея №' + id,ny:false};
+            const seasonal = currentHoliday.get(id) || holidayArchive.get(id);
+            return seasonal ? {title:seasonal.title,ny:true} : null;
         }
 
         function resetNote() {
@@ -621,9 +562,13 @@
         function randomizeNewYear() {
             if (isDrawBusy()) return;
             if (currentTab !== 'newyear') return;   // кнопку в скрытой вкладке не трогаем
+            pendingArchiveHash = '';
 
             if (!PilotPaper.allowDiscard()) return;
-            const idea = pickIdea('newyear');
+            const now = DRFilters.now();
+            checkButtonStates(now);
+            if (!selectionEntries('newyear',undefined,now).length) { filterSheet.open(); return; }
+            const idea = pickIdea('newyear',now);
             if (idea.error) { showNoteMessage(idea.error); return; }
             currentIdeaId = idea.id;
             currentIdeaKind = idea.kind;
@@ -640,38 +585,23 @@
         // Сколько идей подходит под выбранные фильтры: раньше на пустом
         // сочетании пользователь узнавал только после нажатия кнопки.
         function refreshVisibleCount() {
-            const preset = buildPool('preset').length;
-            const presetText = preset
-                ? 'Подходит ' + preset + ' ' + ruPlural(preset, 'идея', 'идеи', 'идей')
-                : (getDateIdeas().length ? 'По этим фильтрам идей нет — выберите другое' : '');
-            const text = currentMode === 'preset' ? presetText
-                : ('Свои идеи: ' + customIdeas.length);
+            const available = currentMode === 'preset' ? selectionEntries('preset').length : customIdeas.length;
             const counter = document.getElementById('filter-count');
-            const sheet = document.getElementById('sheet-count');
+            const total = filterCatalogs.preset.length;
+            const text = currentMode === 'preset'
+                ? (available === total && total ? total + ' ' + ruPlural(total,'идея','идеи','идей') + ' в коллекции'
+                    : (available ? 'Подходит ' + available + ' из ' + total : 'Подходящих идей нет'))
+                : 'Свои идеи: ' + available;
             if (counter.textContent !== text) { counter.textContent = text; DRMotion.count(counter); }
-            if (sheet.textContent !== presetText) { sheet.textContent = presetText; if (sheet.getClientRects().length) DRMotion.count(sheet); }
-        }
-
-        function updateFilterCounts() {
-            const all = getDateIdeas().filter(idea => idea && !isRemoved(idea.id));
-            refreshVisibleCount();
-            if (!all.length) return;
-            // Подсказка при наведении: сколько идей даёт каждый вариант
-            document.querySelectorAll('#preset-filters .filter-btn[data-filter]').forEach(btn => {
-                const key = btn.dataset.filter;
-                const value = btn.dataset.value;
-                const n = all.filter(idea => value === 'all' || idea[key] === value).length;
-                btn.title = value === 'all'
-                    ? 'Без ограничения: ' + n + ' ' + ruPlural(n, 'идея', 'идеи', 'идей')
-                    : (n ? n + ' ' + ruPlural(n, 'идея', 'идеи', 'идей') : 'Идей нет');
-            });
+            counter.dataset.count = available;
+            return available;
         }
 
         function updateCountdown() {
             const el = document.getElementById('ny-countdown');
             if (!el) return;
             const flake = '<svg class="icon" aria-hidden="true"><use href="#icon-snowflake"/></svg>';
-            const now = new Date();
+            const now = DRFilters.now();
             if (now.getMonth() === 0 && now.getDate() <= 14) {
                 el.innerHTML = `${flake}<span>С Новым годом! Пусть он будет полон свиданий</span>${flake}`;
                 return;
@@ -696,38 +626,23 @@
         }
 
         function setupFilters() {
-            const dialog = document.getElementById('preset-filters');
-            const trigger = document.getElementById('open-filters');
-            filterSheet = DRMotion.createSheet(dialog, trigger, {
-                beforeOpen: () => optical?.interrupt(),
-                onClose: () => {
-                    if (currentTab === 'main' && !trigger.hidden) trigger.focus({preventScroll:true});
-                }
-            });
-            document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const filterType = btn.dataset.filter;
-                    const value = btn.dataset.value;
-
-                    document.querySelectorAll(`[data-filter="${filterType}"]`).forEach(b => {
-                        b.classList.remove('selected');
-                        b.setAttribute('aria-pressed', 'false');
-                    });
-
-                    btn.classList.add('selected');
-                    btn.setAttribute('aria-pressed', 'true');
-                    DRMotion.accent(btn);
-                    if (filters[filterType] !== value) optical?.interrupt();
-                    filters[filterType] = value;
-                    updateFilterCounts();
+            filterSheet = DRFilterPanel({
+                kind:() => currentTab === 'newyear' ? 'newyear' : 'preset',
+                applied:kind => appliedFilters[kind],
+                entries:eligibleEntries,
+                commit:(kind,draft) => {
+                    appliedFilters[kind] = DRFilters.normalize(draft,kind);
                     checkButtonStates();
-                });
+                },
+                interrupt:kind => (kind === 'newyear' ? giftOptical : optical)?.interrupt(),
+                returnTo:(kind,trigger) => {
+                    const active = kind === 'newyear' ? currentTab === 'newyear' :
+                        currentTab === 'main' && currentMode === 'preset';
+                    if (active && !trigger.hidden) trigger.focus({preventScroll:true});
+                },
             });
-            updateFilterCounts();
         }
 
-        // Вкладки и режимы больше не читают глобальный window.event:
-        // раньше switchTab()/switchMode() падали при вызове из кода.
         function tabButton(target, selector, name) {
             if (target && target.nodeType && typeof target.closest === 'function') {
                 const hit = target.closest('.tab, .mode-btn');
@@ -771,6 +686,7 @@
             DRMotion.dock();
 
             currentTab = tabName;
+            if (tabName === 'removed') showRemovedCatalog();
             document.documentElement.classList.toggle('main-view', tabName === 'main');
             document.documentElement.classList.toggle('winter-view', tabName === 'newyear');
             if (tabName === 'newyear' || tabName === 'main') placeNote(tabName);
@@ -817,20 +733,20 @@
             return Boolean(optical?.busy() || giftOptical?.busy());
         }
 
-        function checkButtonStates() {
+        function checkButtonStates(date = DRFilters.now()) {
             const busy = isDrawBusy();
-            refreshVisibleCount();
+            const mainCount = refreshVisibleCount();
             const mainBtn = document.querySelector('#main-tab .randomize-btn');
             const nyBtn = document.querySelector('.ny-draw-btn');
 
             if (mainBtn) {
-                const noBase = currentMode === 'preset' && getDateIdeas().length === 0;
-                const empty = buildPool(currentMode).length === 0;
+                const noBase = currentMode === 'preset' && filterCatalogs.preset.length === 0;
+                const empty = mainCount === 0;
                 mainBtn.disabled = busy;
                 mainBtn.classList.toggle('no-ideas', noBase || empty);
                 mainBtn.setAttribute('aria-disabled', busy ? 'true' : 'false');
                 mainBtn.title = noBase
-                    ? 'База идей не загрузилась — проверьте файл date_ideas.js рядом с index.html'
+                    ? 'Локальная коллекция не загрузилась'
                     : (empty ? (currentMode === 'custom' ? 'Добавьте свои идеи на вкладке «Свои»' : 'Нет идей для этих фильтров') : '');
             }
             if (nyBtn) {
@@ -838,12 +754,13 @@
                 const title = document.getElementById('ny-total');
                 const totalLabel = total + ' ' + ruPlural(total,'праздничная идея','праздничные идеи','праздничных идей');
                 if (title.textContent !== totalLabel) title.textContent = totalLabel;
-                const available = buildPool('newyear').length;
+                const available = selectionEntries('newyear',undefined,date).length;
                 const empty = available === 0;
                 const count = document.getElementById('ny-available');
                 const label = available ? 'Сейчас доступно ' + available + ' ' + ruPlural(available,'свидание','свидания','свиданий')
                     : 'Сейчас нет доступных свиданий';
                 if (count.textContent !== label) count.textContent = label;
+                count.dataset.count = available;
                 nyBtn.disabled = busy;
                 nyBtn.classList.toggle('no-ideas', empty);
                 nyBtn.title = empty ? 'Нет новогодних идей' : '';
@@ -868,55 +785,12 @@
             checkButtonStates();
         }
 
-        // Выбор идеи. Обычный случайный выбор; с opts.seed/key —
-        // воспроизводимый выбор для ссылки «Поделиться».
-        function pickIdea(kind, options) {
-            const opts = options || {};
-            const legacyNY = kind === 'newyear' && options && (!opts.key || getNewYearIdeas().some(row => opts.key === 'n:' + row.id));
-            const pool = buildPool(kind, legacyNY);
-
-            if (kind === 'preset' && getDateIdeas().length === 0) {
-                return { error: 'База идей не загрузилась. Проверьте, что файл date_ideas.js лежит рядом с index.html' };
-            }
-            if (kind === 'newyear' && (legacyNY ? !getNewYearIdeas().length : !seasonalCards().length)) {
-                return { error: 'Новогодняя коллекция не загрузилась.' };
-            }
-            let chosen;
-            if (opts.key) {
-                const prefix = kind === 'newyear' ? 'n:' : 'd:';
-                const id = Number(opts.key.slice(2));
-                const target = findIdeaById(id);
-                if (!opts.key.startsWith(prefix) || !target || target.ny !== (kind === 'newyear')) {
-                    return { error: 'Идея из ссылки не найдена в каталоге.' };
-                }
-                if (isRemoved(id)) {
-                    return { error: 'Идея из ссылки находится во вкладке «Удалённые». Там её можно вернуть вручную.' };
-                }
-                chosen = pool.find(item => item.key === prefix + id);
-                if (!chosen) return { error: kind === 'newyear' && !legacyNY
-                    ? 'Эта записка доступна в другой праздничный день или время.'
-                    : 'Идея из ссылки не подходит под текущие фильтры. Измените фильтры и откройте ссылку снова.' };
-            } else {
-                if (!pool.length) {
-                    return { error: kind === 'custom'
-                        ? 'Добавьте свои идеи на вкладке «Свои»'
-                        : (kind === 'newyear'
-                            ? (legacyNY ? 'В архивной выдаче нет доступных идей.' : 'Сейчас нет доступных праздничных записок. Проверьте время или раздел «Удалённые».')
-                            : 'Нет идей с такими фильтрами') };
-                }
-                const rnd = opts.seed === undefined ? Math.random() : makeRng(opts.seed);
-                chosen = pool[Math.floor(rnd * pool.length)] || pool[0];
-            }
-
-            const id = chosen.custom ? null : Number(String(chosen.key).slice(2));
-            return {
-                kind,
-                key: chosen.key,
-                id,
-                text: chosen.text,
-                nyText: chosen.ny ? chosen.nyText : null,
-                card: chosen.card
-            };
+        function pickIdea(kind,date) {
+            const pool = buildPool(kind,date);
+            if (pool.length) return pool[Math.floor(Math.random() * pool.length)];
+            if (kind === 'custom') return {error:'Добавьте свои идеи на вкладке «Свои»'};
+            if (kind === 'preset' && !filterCatalogs.preset.length) return {error:'Основная коллекция не загрузилась.'};
+            return {error:'Нет идей с такими фильтрами'};
         }
 
         // Сообщение вместо идеи (нет идей под фильтр, нет базы): в историю
@@ -942,8 +816,8 @@
             PilotPaper.clear();
             note.classList.remove('ny-note', 'short-text', 'medium-text', 'long-text','show');
             if (idea.card) {
-                PilotPaper.mount(idea.card, Boolean(idea.preview));
-                removeBtn.classList.toggle('hidden', Boolean(idea.preview));
+                PilotPaper.mount(idea.card);
+                removeBtn.classList.remove('hidden');
                 showNote(note);
                 note.scrollTop = 0;
                 if (save) commitReveal(idea);
@@ -995,10 +869,9 @@
         }
 
         function commitReveal(idea) {
-            if (idea.preview) return;
             addToHistory(idea.text, idea.kind === 'newyear');
             if (idea.card) {
-                document.getElementById('pilot-share').hidden = false;
+                document.getElementById('pilot-share').hidden = !shareKind(idea.id);
                 document.getElementById('note').focus({preventScroll:true});
             }
             announceNote(idea.card ? idea.text + '. ' + idea.card.summary : idea.text);
@@ -1027,7 +900,13 @@
             // пока банка открыта и записку тянут — повторные нажатия игнорируем
             if (isDrawBusy()) return;
             if (currentTab !== 'main') return;   // кнопку в скрытой вкладке не трогаем
+            pendingArchiveHash = '';
 
+            if (!PilotPaper.allowDiscard()) return;
+            if (currentMode === 'preset' && filterCatalogs.preset.length && !selectionEntries('preset').length) {
+                filterSheet.open();
+                return;
+            }
             const idea = pickIdea(currentMode);
             if (idea.error) {
                 showNoteMessage(idea.error);
@@ -1041,8 +920,8 @@
         function removeCurrentIdea() {
             if (currentIdeaId === null || currentIdeaId === undefined) return;
             if (isRemoved(currentIdeaId) || !PilotPaper.allowDiscard()) return;
-            const next = [...removedIdeas, Number(currentIdeaId)];
-            if (!storageSet(STORAGE_KEYS.removed, JSON.stringify(next), 'Не удалось удалить идею.')) return;
+            const next = [...removedIdeas,currentIdeaId];
+            if (!storageSet(STORAGE_KEYS.removed,JSON.stringify(next),'Не удалось удалить идею.')) return;
             removedIdeas = next;
             PilotPaper.clear();
 
@@ -1060,7 +939,6 @@
             currentIdeaId = null;
             currentIdeaKind = null;
             renderRemovedList();
-            updateFilterCounts();
             syncHistoryState();
             checkButtonStates();
         }
@@ -1075,25 +953,18 @@
             } catch (e) { /* file:// и старые WebView не разрешают replaceState */ }
         }
 
-        function parseHash() {
-            const m = /^#idea=(preset|custom|newyear|seasonal-v1)\.(\d+)(?:\.([dcn]:\d+))?$/.exec(location.hash || '');
-            if (!m) return null;
-            return { kind: m[1], seed: Number(m[2]) >>> 0, key: m[3] || null };
+        function shareKind(id) {
+            if (mainCards.has(id)) return {version:'main-v1',prefix:'m'};
+            if (currentHoliday.has(id)) return {version:'seasonal-v1',prefix:'n'};
+            return null;
         }
 
-        function pickSeasonalLink(shared) {
-            const key = shared.key || Seasonal.seedCardKey(makeRng(shared.seed));
-            if (!Seasonal.isV1Key(key)) {
-                return {error:'Сезонная записка из ссылки не найдена.'};
-            }
-            return pickIdea('newyear', {key});
-        }
-
-        async function copySeasonalLink() {
-            if (isDrawBusy() || !seasonalCards().some(card => card.id === currentIdeaId)) return;
+        async function copyIdeaLink() {
             const id = currentIdeaId;
-            const link = new URL(location.pathname, location.origin);
-            link.hash = 'idea=seasonal-v1.0.n:' + id;
+            const kind = shareKind(id);
+            if (isDrawBusy() || !kind) return;
+            const link = new URL(location.pathname,location.origin);
+            link.hash = 'idea=' + kind.version + '.0.' + kind.prefix + ':' + id;
             const field = document.getElementById('pilot-share-url');
             try {
                 await navigator.clipboard.writeText(link.href);
@@ -1186,8 +1057,9 @@
             // Два вытягивания подряд могли попасть в одну миллисекунду —
             // id должен оставаться уникальным, иначе галочка «выполнено»
             // переключает не ту запись.
-            const ts = Date.now();
-            lastHistoryId = ts > lastHistoryId ? ts : lastHistoryId + 1;
+            lastHistoryId = Math.max(Date.now(),lastHistoryId + 1);
+            const occupied = new Set(history.map(item => item.id));
+            while (occupied.has(lastHistoryId)) lastHistoryId++;
             return lastHistoryId;
         }
 
@@ -1278,16 +1150,25 @@
             `).join('');
         }
 
+        function showRemovedCatalog() {
+            renderRemovedList();
+            if (DRLinks.archive().length || !removedIdeas.some(DRLinks.historicalMainId)) return;
+            DRLinks.loadArchive().then(() => {
+                if (currentTab === 'removed') renderRemovedList();
+            }).catch(() => {
+                if (currentTab === 'removed') showOperationStatus('Исторические названия пока недоступны. Идеи можно вернуть по номеру.');
+            });
+        }
+
         function restoreIdea(ideaId) {
             const id = Number(ideaId);
             if (!isRemoved(id)) return;
-            const next = removedIdeas.filter(x => x !== id);
-            if (!storageSet(STORAGE_KEYS.removed, JSON.stringify(next), 'Не удалось вернуть идею.')) return;
+            const next = removedIdeas.filter(value=>value!==id);
+            if (!storageSet(STORAGE_KEYS.removed,JSON.stringify(next),'Не удалось вернуть идею.')) return;
             DRMotion.leave(document.querySelector(`[data-restore-id="${id}"]`)?.closest('li'));
             removedIdeas = next;
             renderRemovedList();
             if (!removedIdeas.length) DRMotion.enter(document.getElementById('removed-empty'));
-            updateFilterCounts();
             checkButtonStates();
         }
 
@@ -1307,7 +1188,7 @@
                 removedList.addEventListener('click', (e) => {
                     const btn = e.target.closest('.restore-btn');
                     if (!btn) return;
-                    restoreIdea(Number(btn.dataset.restoreId));
+                    restoreIdea(btn.dataset.restoreId);
                 });
             }
             const historyList = document.getElementById('history-list');
@@ -1392,6 +1273,7 @@
                 const vv = window.visualViewport;
                 if (vv) {
                     document.documentElement.style.setProperty('--vvh', vv.height + 'px');
+                    document.documentElement.style.setProperty('--filter-viewport-bottom', Math.max(0, innerHeight - vv.offsetTop - vv.height) + 'px');
                     document.documentElement.style.setProperty('--pilot-vv-top', vv.offsetTop + 'px');
                 }
                 const tg = window.Telegram?.WebApp;
@@ -1412,40 +1294,42 @@
             syncHistoryState();
         }
 
-        // Открывает идею по ссылке #idea=... Если в адресе на момент запуска уже
-        // был такой #идентификатор, браузер считает переход «внутри страницы» и
-        // не перезагружает её — тогда ссылка приходит событием hashchange.
-        function openSharedLink() {
-            const shared = parseHash();
-            if (!location.hash.startsWith('#idea=')) return;
+        let linkRequest = 0;
+        let pendingArchiveHash = '';
+
+        async function openSharedLink() {
+            const request = ++linkRequest;
+            const hash = location.hash;
+            pendingArchiveHash = '';
+            if (!hash.startsWith('#idea=')) return;
+            const shared = DRLinks.parse(hash);
+            if (!shared) { rejectSharedLink('Не удалось прочитать ссылку на идею.'); return; }
+            if (shared.kind === 'preset' && (!shared.prefix || shared.prefix === 'd' && DRLinks.historicalMainId(shared.id))) {
+                pendingArchiveHash = hash;
+                try {
+                    await DRLinks.loadArchive();
+                } catch (_) {
+                    if (request === linkRequest && location.hash === hash) {
+                        pendingArchiveHash = '';
+                        rejectSharedLink('Исторический каталог не загрузился. Повторите открытие ссылки.');
+                    }
+                    return;
+                }
+                if (request !== linkRequest || location.hash !== hash || pendingArchiveHash !== hash) return;
+                pendingArchiveHash = '';
+            }
             if (!PilotPaper.allowDiscard()) { syncHistoryState(); return; }
             if (document.getElementById('preset-filters').open) filterSheet?.close(true);
-            // Ссылка заменяет ещё не показанный результат предыдущего вытягивания.
             optical?.interrupt();
             giftOptical?.interrupt();
 
-            if (!shared) {
-                rejectSharedLink('Не удалось прочитать ссылку на идею.');
-                return;
-            }
-            const seasonalLink = shared.kind === 'seasonal-v1';
-            const holidayLink = seasonalLink || shared.kind === 'newyear';
-            if (holidayLink && (!window.NY_THEME || !Seasonal.inSeason())) {
-                rejectSharedLink('Новогодние идеи по ссылке доступны с 18 ноября по 14 января.');
-                return;
-            }
-            // В старой ссылке на свою идею есть только индекс или seed, без текста и стабильного ID.
-            if (shared.kind === 'custom') {
-                rejectSharedLink('Эта старая ссылка не позволяет определить исходную личную идею. Свои идеи доступны во вкладке «Свои».');
-                return;
-            }
-            const idea = seasonalLink ? pickSeasonalLink(shared) : pickIdea(shared.kind, shared);
-            if (idea.error) {
-                rejectSharedLink(idea.error);
-                return;
-            }
+            const idea = DRLinks.resolve(shared,{
+                mainCards,seasonalCards:currentHoliday,holidayArchive,excluded:isRemoved,
+                date:DRFilters.now(),applied:appliedFilters.preset,
+            });
+            if (idea.error) { rejectSharedLink(idea.error); return; }
             showOperationStatus();
-            if (holidayLink) {
+            if (idea.kind === 'newyear') {
                 if (currentTab !== 'newyear') switchTab('newyear');
             } else {
                 if (currentTab !== 'main') switchTab('main');
@@ -1458,13 +1342,14 @@
 
         function closeSeasonalNote() {
             if (isDrawBusy() || !PilotPaper.allowDiscard()) return;
-            giftOptical?.resetPose();
+            const holiday = currentTab === 'newyear';
+            (holiday ? giftOptical : optical)?.resetPose();
             resetNote();
-            document.querySelector('.ny-draw-btn').focus({preventScroll:true});
+            document.querySelector(holiday ? '.ny-draw-btn' : '#main-tab .randomize-btn').focus({preventScroll:true});
         }
 
         function refreshSeason() {
-            const active = Seasonal.inSeason();
+            const active = Seasonal.inSeason(DRFilters.now());
             if (active !== window.NY_THEME && !isDrawBusy() &&
                 !PilotPaper.hasProgress() && !document.querySelector('dialog[open], .pilot-sheet[open]')) {
                 location.reload();
@@ -1472,6 +1357,7 @@
             }
             if (window.NY_THEME) updateCountdown();
             checkButtonStates();
+            filterSheet?.update();
         }
 
         function boot() {
@@ -1523,11 +1409,24 @@
             window.addEventListener('resize',updateViewportInsets);
             window.visualViewport?.addEventListener('resize',updateViewportInsets);
             window.visualViewport?.addEventListener('scroll',updateViewportInsets);
-            setInterval(refreshSeason, 15000);
+            let seasonCheck;
+            function scheduleSeasonCheck() {
+                clearTimeout(seasonCheck);
+                // Calendar windows change at the minute. Refresh at the boundary
+                // as well as on resume after background timer throttling.
+                const nextMinute = 60000 - Date.now() % 60000;
+                seasonCheck = setTimeout(() => {
+                    refreshSeason();
+                    scheduleSeasonCheck();
+                }, Math.min(15000,nextMinute));
+            }
+            scheduleSeasonCheck();
             document.addEventListener('visibilitychange', () => {
-                if (!document.hidden) refreshSeason();
+                if (document.hidden) return;
+                refreshSeason();
+                scheduleSeasonCheck();
             });
-            document.getElementById('pilot-share').addEventListener('click', safe(copySeasonalLink));
+            document.getElementById('pilot-share').addEventListener('click', safe(copyIdeaLink));
             document.getElementById('pilot-close').addEventListener('click', closeSeasonalNote);
             document.getElementById('note').addEventListener('keydown', event => {
                 if (event.key === 'Escape' && event.currentTarget.classList.contains('pilot-card')) closeSeasonalNote();
@@ -1537,7 +1436,6 @@
             window.addEventListener('hashchange',openSharedLink);
             optical.activate(currentTab === 'main');
             giftOptical.activate(currentTab === 'newyear');
-            performance.mark('dr-ui-ready');
             const critical = [
                 ...window.launchImages.map(image => image.decode?.()),
                 document.fonts?.load('580 1rem Onest'),
@@ -1571,8 +1469,17 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            if (!coreReady()) {
+                document.querySelectorAll('.container button').forEach(button => { button.disabled = true; });
+                document.getElementById('operation-status').textContent = 'Приложение не загрузилось полностью. Переоткройте его и проверьте соединение.';
+                revealApplication();
+                return;
+            }
             try {
+                const status = document.getElementById('operation-status');
+                if (status.textContent === launchWaitMessage) status.textContent = '';
                 boot();
+                document.querySelector('.container').inert = false;
             } catch (e) {
                 // Даже при неожиданной ошибке экран не должен оставаться пустым
                 console.error('Ошибка запуска:', e);

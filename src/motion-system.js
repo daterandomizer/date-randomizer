@@ -55,10 +55,11 @@
   });
 
   function createSheet(dialog,trigger,{beforeOpen,onClose}){
-    let animation=null,cycle=0,pointer=null;
+    let animation=null,cycle=0,pointer=null,deadline;
     const closer=dialog.querySelector('#filters-close');
     const handle=dialog.querySelector('.optical-sheet-head');
     function visual(){
+      clearTimeout(deadline);
       animation?.pause();
       const computed=getComputedStyle(dialog).transform;
       animation?.cancel();
@@ -69,15 +70,19 @@
       const token=++cycle;
       if(reduce.matches||!dialog.animate){done?.();return;}
       animation=dialog.animate([{transform:from},{transform:to}],{duration,easing,fill:'both'});
-      animation.finished.then(()=>{
-        if(token!==cycle)return;
-        animation.cancel();
+      const finish=()=>{
+        if (token!==cycle || !animation) return;
+        clearTimeout(deadline);
+        const running=animation;
         animation=null;
+        running.cancel();
         done?.();
-      },()=>{});
+      };
+      deadline=setTimeout(finish,duration+100);
+      animation.finished.then(finish,finish);
     }
     function open(){
-      if(dialog.open && dialog.dataset.sheet!=='closing')return;
+      if (dialog.open) return;
       beforeOpen();
       const from=dialog.open?visual():'translateY(102%)';
       if(!dialog.open)dialog.showModal();
@@ -85,7 +90,7 @@
       dialog.dataset.sheet='opening';
       dialog.getBoundingClientRect();
       requestAnimationFrame(()=>{if(dialog.dataset.sheet==='opening')dialog.dataset.sheet='open';});
-      trigger.setAttribute('aria-expanded','true');
+      if (trigger.getClientRects().length) trigger.setAttribute('aria-expanded','true');
       closer.focus({preventScroll:true});
       travel(from,'translateY(0px)',timings.sheetIn,ease.arrive);
     }
@@ -116,6 +121,7 @@
     handle.addEventListener('pointerdown',e=>{
       if(e.target.closest('button')||dialog.dataset.sheet==='closing'||reduce.matches||
           dialog.scrollTop>1||e.button!==0)return;
+      clearTimeout(deadline);
       animation?.cancel();animation=null;
       pointer={id:e.pointerId,y:e.clientY,last:0,time:e.timeStamp,velocity:0};
       handle.setPointerCapture(e.pointerId);
@@ -143,7 +149,7 @@
     handle.addEventListener('pointercancel',e=>release(e,true));
     reduce.addEventListener?.('change',()=>{if(reduce.matches&&dialog.dataset.sheet==='closing')close(true);});
     trigger.setAttribute('aria-expanded','false');
-    return {close};
+    return {open,close};
   }
 
   window.DRMotion={enter,count,leave,dock,createSheet,switchSection,

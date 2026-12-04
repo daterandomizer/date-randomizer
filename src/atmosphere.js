@@ -1,17 +1,13 @@
 (() => {
   const root=document.documentElement;
-  const settings=new URLSearchParams(location.search);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const winter=window.NY_THEME;
   const scene=document.querySelector('.atmosphere');
   const canvas=scene.querySelector('canvas');
   const ctx=canvas.getContext('2d');
   const heart=new Image();
-  const off=settings.get('decor')==='off';
-  if(off)root.dataset.decorOff='';
-  if(settings.has('lite'))root.dataset.lite='';
 
-  let width=0,height=0,particles=[],frame=0,last=0,paints=0;
+  let width=0,height=0,particles=[],frame=0,last=0;
   let activeControl=null;
   const controls='.mode-btn,#open-filters,.randomize-btn,#filters-apply,.add-btn,.delete-btn,.restore-btn,.checkbox-label,.remove-idea-btn,.filter-btn,#filters-close,.tab';
   function release(){
@@ -32,7 +28,7 @@
   document.addEventListener('pointerup',release,{passive:true});
   document.addEventListener('pointercancel',release,{passive:true});
   window.addEventListener('blur',release);
-  if(!ctx||off)return;
+  if(!ctx)return;
 
   const flakes=Array.from({length:3},(_,depth)=>{
     const stamp=document.createElement('canvas');
@@ -44,7 +40,7 @@
     pen.fillStyle=g;pen.fillRect(0,0,28,28);
     return stamp;
   });
-  function lite(){return root.dataset.visualQuality==='low'||root.hasAttribute('data-lite');}
+  function lite(){return root.dataset.visualQuality==='low';}
   function inFlight(){return /^(drawing|revealing)$/.test(root.dataset.drawState);}
   function visible(){return !document.hidden&&!reduce.matches&&!inFlight();}
   function initCount(){
@@ -63,7 +59,6 @@
 
   function draw(dt){
     if(!width||!height)return;
-    paints++;
     ctx.clearRect(0,0,width,height);
     for(const p of particles){
       p.life=(p.life+dt/(p.seconds*1000))%1;
@@ -120,6 +115,5 @@
   document.addEventListener('visibilitychange',sync);
   reduce.addEventListener?.('change',sync);
   if(!winter){heart.onload=()=>draw(0);heart.src='assets/GLASS_HEART.webp';}
-  window.DRAtmosphere={stats:()=>({paints,count:particles.length,winter,paused:!visible(),buffer:[canvas.width,canvas.height]})};
   sync();
 })();

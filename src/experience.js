@@ -1,7 +1,6 @@
 /* Only the view owns timing. The application supplies the selection and commit. */
 (() => {
   const root=document.documentElement;
-  const search=new URLSearchParams(location.search);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const duration=1680;
   const clamp=x=>Math.max(0,Math.min(1,x));
@@ -13,9 +12,9 @@
   function loadThree() {
     if (!three) {
       three=new Promise((resolve,reject)=>{
-        if (search.has('no3d')) { reject(Error('3D disabled by the test URL')); return; }
         const script=document.createElement('script');
         script.src='vendor/three.min.js';
+        script.integrity='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
         script.id='three-lib';
         script.onload=()=>window.THREE ? resolve() : reject(Error('Three.js unavailable'));
         script.onerror=()=>reject(Error('Three.js failed to load'));
@@ -29,7 +28,7 @@
     let gfx=null, loading=false, attempted=false, suspended=false;
     let active=false, frame=0, run=null, phase='fallback', timer=0;
     let yaw=0,pitch=0,velocity=0,lastFrame=0,pointer=null;
-    let dirty=true, resultPose=false, animations=0, updates=0, interruptions=0, painted=false;
+    let dirty=true, resultPose=false, painted=false;
 
     function state(next) {
       phase=next;
@@ -55,7 +54,6 @@
       if (!painted && gfx.stats().frames>0) {
         painted=true;
         stage.dataset.ready='true';
-        performance.mark('dr-3d-ready');
         stage.dispatchEvent(new Event('dr-scene-settled'));
       }
       dirty=false;
@@ -71,11 +69,9 @@
         resultPose=active;
         if (!attempt.prepared) attempt.prepare();
         attempt.commit();
-        updates++;
         state('revealed');
       } else {
         resultPose=false;
-        interruptions++;
         state('interrupted');
         cancelResult();
       }
@@ -133,11 +129,6 @@
         run.handoff=gfx.projectScroll();
       }
       gfx.setPose({...pose,flight:t>=.25?flightPose(Math.min(t,.68)):null});
-      if(search.has('lidDebug')) (window.drLidFrames??=[]).push({t,...gfx.lidBounds()});
-      if(search.has('flightDebug')&&t>=.25&&t<.73) {
-        const frame={...gfx.projectScroll(),t,yaw,gift};
-        (window.drFlightFrames??=[]).push(frame);
-      }
       if(run.handoff) {
         if(phase!=='revealing')state('revealing');
         layoutFlight(run.handoff,t);
@@ -182,7 +173,7 @@
         stage.dataset.error=error.message;
         stage.dispatchEvent(new Event('dr-scene-settled'));
         if(!run)state('fallback');
-        if (!search.has('no3d')) console.warn('Оптическая 3D-сцена недоступна:',error.message);
+        console.warn('Оптическая 3D-сцена недоступна:',error.message);
       } finally {
         loading=false;
       }
@@ -223,7 +214,6 @@
         run.prepared=true;
         run.box=note.getBoundingClientRect();
         run.at=performance.now();
-        animations++;
         queue();
       }
       else timer=setTimeout(()=>finish(true),motion.matches?40:175);
@@ -318,11 +308,7 @@
 
     return {
       activate,start,resetPose,interrupt:()=>finish(false),busy:()=>Boolean(run),
-      get state(){return phase;},
-      get yaw(){return yaw;},
-      stats:()=>({...gfx?.stats(),phase,animations,updates,interruptions,yaw,painted}),
-      context:()=>gfx?.context(),
     };
   }
-  window.DRExperience={setup,loadThree};
+  window.DRExperience={setup};
 })();
