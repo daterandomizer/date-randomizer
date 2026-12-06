@@ -385,9 +385,9 @@ window.PilotGames = (() => {
                 text += '\nУчастник 1: ' + scores[0] + ' · Участник 2: ' + scores[1];
                 if (previous) text += '\nПервый раунд: ' + previous[0] + ' / ' + previous[1];
             }
-            if (series) text += '\nСерия продолжается, пока волан не упал.';
+            if (series) text += '\nСерия продолжается, пока вы её не прервёте';
             status.textContent = text;
-            progress.textContent = done ? 'Игра завершена' : series ? 'До первого падения волана' : 'Раунд ' + round + ' из ' + config.score.rounds;
+            progress.textContent = done ? 'Игра завершена' : series ? 'До прерывания серии' : 'Раунд ' + round + ' из ' + config.score.rounds;
             main.caption.textContent = series ? 'Серия' : 'Всего';
             function metricValue(metric, value) {
                 if (metric.value.textContent === String(value)) return;
