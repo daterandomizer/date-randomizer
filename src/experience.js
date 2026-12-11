@@ -83,8 +83,8 @@
     function flightPose(t) {
       return {
         lip:gift?1.53:2.29,
-        rise:-.40+(gift?.98:.84)*ease(t,.25,.49),
-        approach:ease(t,.46,.68),
+        rise:-.40+(gift?.98:.84)*ease(t,.37,.53),
+        approach:ease(t,.49,.68),
         flatten:ease(t,.40,.68),
         roll:.20*(1-ease(t,.42,.68)),
         fade:ease(t,.66,.71),
@@ -113,22 +113,24 @@
     function animate(time) {
       const t=clamp((time-run.at)/duration);
       const reaction=Math.sin(Math.PI*ease(t,.01,.17));
-      const opening=ease(t,.15,.37)*(1-ease(t,.69,.98));
+      // Lift straight up, hold the height while sliding, then dock vertically.
+      const lift=ease(t,.12,.23)*(1-ease(t,.87,.99));
+      const slide=ease(t,.23,.37)*(1-ease(t,.73,.87));
       const settling=ease(t,.77,1);
-      const swing=gift?.63:.53;
       button.style.setProperty('--press',String(1-.035*reaction));
       const pose={
         yaw:yaw+.028*reaction,pitch,roll:-.027*reaction,
         raise:(gift?.50:.43)*settling,scale:1-.06*settling,
-        lidX:swing*opening,lidY:(gift?.58:.53)*opening,lidZ:-.23*opening,
-        lidTilt:.26*opening,lidTwist:(gift?.10:.32)*opening,lidRoll:-.30*opening,
-        scroll:t>.26&&t<.72,
+        lidLift:(gift?.37:.31)*lift,
+        lidSide:(gift?.37:.43)*slide,lidAway:(gift?2.16:1.88)*slide,
+        lidTilt:.10*slide,lidTwist:.12*slide,lidRoll:-.11*slide,
+        scroll:t>.37&&t<.72,
       };
       if(t>=.66 && !run.handoff) {
         gfx.setPose({...pose,flight:flightPose(.68)});
         run.handoff=gfx.projectScroll();
       }
-      gfx.setPose({...pose,flight:t>=.25?flightPose(Math.min(t,.68)):null});
+      gfx.setPose({...pose,flight:t>=.37?flightPose(Math.min(t,.68)):null});
       if(run.handoff) {
         if(phase!=='revealing')state('revealing');
         layoutFlight(run.handoff,t);

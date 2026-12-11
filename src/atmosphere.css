@@ -1,13 +1,13 @@
 #jar-stage {
-  --poster:url(../assets/ROMANTIC_JAR_POSTER.webp?v=201i3);
+  --poster:url(../assets/ROMANTIC_JAR_POSTER.webp?v=glass-46dd2ffe911e);
   background:var(--pearl) var(--scene) center/cover no-repeat;
 }
 #ny-stage {
-  --poster:url(../assets/CHRISTMAS_GIFT_POSTER.webp?v=201i2);
+  --poster:url(../assets/CHRISTMAS_GIFT_POSTER.webp?v=gift-bow2);
   background:var(--pearl) var(--scene) center/cover no-repeat;
 }
 html.theme-newyear #jar-stage{
-  --poster:url(../assets/CHRISTMAS_JAR_POSTER.webp?v=201i3);
+  --poster:url(../assets/CHRISTMAS_JAR_POSTER.webp?v=glass-baee3ae1a5f1);
   background:var(--pearl) var(--scene) center/cover no-repeat;
 }
 :is(#jar-stage,#ny-stage)::before {
@@ -15,11 +15,12 @@ html.theme-newyear #jar-stage{
   background:var(--poster) center/cover no-repeat;
   opacity:1;
 }
-#ny-stage::before {background-image:var(--poster),url(../assets/CHRISTMAS_JAR_POSTER.webp?v=201i3);}
+#ny-stage::before {background-image:var(--poster),url(../assets/CHRISTMAS_JAR_POSTER.webp?v=glass-baee3ae1a5f1);}
 /* Keep the poster opaque under the canvas during its first fade. */
 #jar-stage #optical-canvas,#ny-stage #jar-canvas {
   position:absolute;inset:23% 0 15%;width:100%;height:62%;
 }
+#ny-stage #jar-canvas {inset-block-start:13%;height:72%;}
 :is(#jar-stage,#ny-stage) > #note {z-index:3;transform-origin:50% 50%;}
 html.main-view .header {z-index:2}
 .optical-tools,#main-tab .randomize-wrap,#newyear-tab .randomize-wrap {z-index:4;}

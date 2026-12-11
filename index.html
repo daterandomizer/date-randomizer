@@ -6,10 +6,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" href="data:,">
-    <meta name="application-version" content="2.2.2">
+    <meta name="application-version" content="2.2.3">
     <meta name="main-content-version" content="main-romantic-1.0.0">
     <meta name="holiday-content-version" content="holiday-romantic-1.0.0">
-    <title>Рандомайзер Свиданий · 2.2.2</title>
+    <title>Рандомайзер Свиданий · 2.2.3</title>
     <style>
         html, body { background-color:#fff7f9 }
         #launch-screen {
@@ -37,8 +37,8 @@
             window.NY_THEME = on;
             if (on) document.documentElement.classList.add('theme-newyear');
             window.launchArt = on
-                ? ['assets/CHRISTMAS_JAR_POSTER.webp?v=201i3', 'assets/CHRISTMAS_PLATE.webp']
-                : ['assets/ROMANTIC_JAR_POSTER.webp?v=201i3', 'assets/ROMANTIC_PLATE.webp'];
+                ? ['assets/CHRISTMAS_JAR_POSTER.webp?v=glass-baee3ae1a5f1', 'assets/CHRISTMAS_PLATE.webp']
+                : ['assets/ROMANTIC_JAR_POSTER.webp?v=glass-46dd2ffe911e', 'assets/ROMANTIC_PLATE.webp'];
             window.launchImages = window.launchArt.map(src => {
                 const image = new Image();
                 image.fetchPriority = 'high';
@@ -57,13 +57,13 @@
     </script>
     <link rel="stylesheet" href="src/surfaces.css" integrity="sha384-+lrev0FvnFHW0NcBJXZ1ZA5Zs2V57GlFmMGr+wzTIkbO4wLyFM3qnklNBa6Li3EA">
     <link rel="stylesheet" href="src/optical.css" integrity="sha384-rsCnqxWKlKdeMDwdxVyKpllEwa+iVqGO+9qoYZXL/6a2Y19wYB3BSv6YehLJVmf0">
-    <script src="src/jar-scene.js?v=220-87d6f8365938" integrity="sha384-4liiwQAXesEwLT16gQseepczjWijIEqdDPFYMQDV7qrOEc06nh9WcZ7srtIvqLK6" defer></script>
-    <script src="src/experience.js?v=220-d3f8da0a5f82" integrity="sha384-QfAQacpDYn9PyOOBuCPGM619ceTZLAmBpsE1pqCJq1kqM5GHI0QeW+AwjriGPp+A" defer></script>
+    <script src="src/jar-scene.js?v=glass-4e8712a07d2c" integrity="sha384-DSKLpeN3kFf8Eu5SNQIAkssMBzEtO4TKVW51z0dPS2jvf9vTMHQjThljk10YB73d" defer></script>
+    <script src="src/experience.js?v=glass-4af9769a48fe" integrity="sha384-dXB3jAUsh8DrftIJlKls8zEgIkuTtXQJiPnqx28wwmlTh9XxXngVnPpaDDZes7v6" defer></script>
     <link rel="stylesheet" href="src/motion.css?v=201i2" integrity="sha384-0XMkeopHlSJT5L26DOxRcYCaWSpfUF934iDNfVNyhBOSid5eCbi+NP2+uWSnoPwx">
     <link rel="stylesheet" href="src/color.css" integrity="sha384-Ffew4XRb9mqeULvFuOjjnVuUynuO/TMdBelJFXXCv3F2eQJ9nc7Gx1w1cyrv16Kf">
     <link rel="stylesheet" href="src/winter.css" integrity="sha384-Lecuzi/SAsnRuvzWQ9YmO3YW3zlc7U6XuUTD2vAIfCeQkusEnHOl97NiGS1wESOm">
     <link rel="stylesheet" href="src/liquid.css" integrity="sha384-IrJC8gPP1nimszD37LNYghz4j4rZCGywQqLV0fpFqMEN6kMuemohsVWuAFztlvEr">
-    <link rel="stylesheet" href="src/atmosphere.css?v=201i3" integrity="sha384-XPdjPiix+mOaTxvRdyCX6OfRuIvrIHmw9rvljtEFkVYmx9MtJ0tWCNsP8vIvO3Qx">
+    <link rel="stylesheet" href="src/atmosphere.css?v=glass-59d4e3fd85f9" integrity="sha384-YtnEQDb8As+aoXUh3eIsyGK7soRmkmBHAdlB0iUZC3O0TC96qW6A8EdxuAhuguMm">
     <link rel="stylesheet" href="pilot/paper.css?v=221-3d7086042f03" integrity="sha384-5d/PZ1ulD7r0jIkexa4qziQgf2hPZytFDkrITBjtn5sPd3snr8wmx3FoHxeym33p">
     <script src="src/atmosphere.js?v=220-8d078115d902" integrity="sha384-Can2T6PcxbECPiYuf+hIG/EsXKk/k7I1ogy5zBC0I6xFOHepYZAJ+VLjC2PlEPWt" defer></script>
     <script src="src/motion-system.js?v=220-b312a6406535" integrity="sha384-vnF7x0PU9T/CAg0nzUwGDSt4kPmyqqvaSBZzDAoJwYtzZADFTH/PAsJyhbbOLmVe" defer></script>
@@ -1456,7 +1456,7 @@
                 const warmPoster = () => {
                     const poster = new Image();
                     poster.fetchPriority = 'low';
-                    poster.src = 'assets/CHRISTMAS_GIFT_POSTER.webp?v=201i2';
+                    poster.src = 'assets/CHRISTMAS_GIFT_POSTER.webp?v=gift-bow2';
                     poster.decode?.().catch(() => {});
                 };
                 const schedulePoster = () => {

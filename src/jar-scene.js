@@ -29,7 +29,9 @@
     }
     vec3 transmitted(vec2 uv){
       vec4 p=texture2D(uOpaque,uv);
-      return mix(linearPlate(uv),p.rgb,p.a);
+      // Filtering opaque paper against a transparent black clear color
+      // already weights its RGB by coverage at the silhouette.
+      return p.rgb + linearPlate(uv)*(1.-p.a);
     }
     float band(float at,float width,float x){
       float t=(x-at)/width;
@@ -47,59 +49,42 @@
       vec2 uv=gl_FragCoord.xy/uSize;
       vec2 aspect=vec2(1.,uSize.x/uSize.y);
       vec3 ray=refract(-view,n,1./1.46);
-      vec2 bias=(ray.xy*.071 - n.xy*(.006+.040*thickness+.025*neck))*aspect;
-      #if OPTICAL_PROFILE == 2
-        float paperZone=1.-smoothstep(1.08,1.74,vLocal.y);
-      #else
-        float paperZone=1.-smoothstep(.69,1.28,vLocal.y);
-      #endif
-      #if OPTICAL_PROFILE == 0
-        vec2 paperRefraction=vec2(.52);
-      #elif OPTICAL_PROFILE == 1
-        vec2 paperRefraction=vec2(.32,.19);
-      #else
-        vec2 paperRefraction=vec2(.155,.075);
-      #endif
-      vec3 light=transmitted(uv+bias*mix(vec2(1.),paperRefraction,paperZone));
-      vec3 straight=transmitted(uv);
-      vec3 refraction=mix(straight,light,mix(.84,1.,paperZone));
-      float foot=band(.158+.010*flute,.032,vLocal.y);
-      float inner=band(.255+.010*flute,.018,vLocal.y);
-      float pale=band(.075+.008*flute,.035,vLocal.y);
-      if (vLocal.y < .32) {
-        vec3 caustic=transmitted(uv+vec2(n.x*.006,.026));
-        refraction=mix(refraction,caustic,inner*.47+pale*.19);
-      }
+      float face=smoothstep(.43,.92,angle);
+      float paper=1.-smoothstep(1.15,1.77,vLocal.y);
+      float foot=band(.158+.010*flute,.028,vLocal.y);
+      float inner=band(.255+.010*flute,.013,vLocal.y);
+      float pale=band(.075+.008*flute,.027,vLocal.y);
+      vec2 bias=(ray.xy*.057-n.xy*(.004+.028*thickness+.020*neck))*aspect;
+      // One transmitted image, with less distortion over paper on the face
+      // and the stronger bend reserved for the edges and thick base.
+      bias*=mix(vec2(1.),vec2(.10,.055),paper*face);
+      bias.y+=.014*inner-.010*pale;
+      vec3 refraction=transmitted(uv+bias);
+
       vec3 reflection=reflect(-view,n);
-      float wide=band(-.83,.31,reflection.x)*band(.26,.95,reflection.y);
-      float key=band(-.84,.19,reflection.x)*band(.28,.80,reflection.y);
-      float rim=band(.85,.21,reflection.x)*band(.20,1.08,reflection.y);
-      float soft=band(.55,.58,reflection.y)*band(-.18,.78,reflection.x);
-      float mouth=band(2.327,.031,vLocal.y);
-      float mouthShade=band(2.25,.036,vLocal.y);
-      float spine=smoothstep(.46,.97,abs(n.x))*(.8+.2*flute);
-      vec3 lights=vec3(.99,.91,.92)*(.28*wide+.27*key+.42*rim+.16*soft);
-      vec3 mirror=mix(vec3(.18,.13,.175),vec3(.78,.66,.72),.54*wide+.4*rim);
-      vec3 color=mix(refraction*vec3(.997,.984,.990),mirror,fresnel*.90);
-      color*=1.-foot*.75-inner*.27-mouthShade*.35-spine*.22;
-      color+=lights*(mix(.38,.27,paperZone)+.58*pow(1.-angle,2.))+vec3(.91,.86,.90)*(.21*pale+.19*mouth+.08*inner);
+      float panel=1.-.86*smoothstep(1.69,2.18,vLocal.y);
+      float key=panel*band(-.79,.083,reflection.x)*band(.17,.95,reflection.y);
+      float rim=panel*band(.80,.067,reflection.x)*band(.12,1.,reflection.y);
+      float bounce=panel*band(-.92,.17,reflection.x)*band(.20,.80,reflection.y);
+      float mouth=band(2.327,.016,vLocal.y);
+      float mouthShade=band(2.25,.025,vLocal.y);
+      float bevel=band(.201+.006*flute,.016,vLocal.y);
+      float spine=smoothstep(.71,.99,abs(n.x))*(.84+.16*flute);
+      vec3 lightColor=vec3(1.,.96,.97);
       #ifdef CHRISTMAS
-        float polish=.17*wide+.22*rim+.09*soft;
-        color+=vec3(.95,.87,.77)*(polish+.14*mouth+.11*pale);
+        lightColor=vec3(1.,.94,.83);
       #endif
-      #if OPTICAL_PROFILE == 2
-        // Recover transmission only in the face of the vessel. Preserve the optical rim.
-        float core=smoothstep(.57,.98,angle)*smoothstep(.28,.54,vLocal.y)*(1.-neck);
-        color=mix(color,refraction,.36*core);
-        float bevel=band(.201+.006*flute,.021,vLocal.y);
-        color+=lights*.28*pow(1.-angle,2.)+vec3(.96,.90,.86)*(.080*bevel+.058*mouth);
-      #endif
+      // Fresnel puts reflections on grazing surfaces, leaving the face clear.
+      vec3 reflected=vec3(.11,.105,.115)+lightColor*(.53*key+.77*rim+.16*bounce);
+      vec3 color=mix(refraction,reflected,fresnel);
+      color*=1.-.56*foot-.15*inner-.27*mouthShade-.12*spine;
+      color+=lightColor*(.24*key+.28*rim+.025*bounce+.23*mouth+.15*pale+.10*bevel);
       gl_FragColor=vec4(color,1.);
       #include <encodings_fragment>
     }`;
 
   async function geometry(THREE, stem) {
-    const version = stem==='jar'||stem==='original' ? '?v=201i2' : '';
+    const version = stem==='gift' ? '?v=gift-bow1' : '?v=201i2';
     const [meta, data] = await Promise.all([
       fetch(assets+stem+'.json'+version).then(response => {
         if (!response.ok) throw Error('Jar manifest '+response.status);
@@ -234,12 +219,20 @@
       resources.push(env);
 
       const plateMaterial=makeShader({
+        defines:options.gift?{GIFT_STAGE:1}:{},
         depthTest:false,depthWrite:false,
         uniforms:{uPlate:{value:plate},uRatio:{value:new T.Vector2(1,1)},uCrop:{value:new T.Vector4(0,0,1,1)}},
         vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
         fragmentShader:`uniform sampler2D uPlate;uniform vec2 uRatio;uniform vec4 uCrop;varying vec2 vUv;
           void main() {
-            gl_FragColor=vec4(texture2D(uPlate,(uCrop.xy+vUv*uCrop.zw-.5)*uRatio+.5).rgb,1.);
+            vec2 uv=uCrop.xy+vUv*uCrop.zw;
+            #ifdef GIFT_STAGE
+              // Bring the snow under the new ground position, tapering before the snowmen.
+              float floorMask=(1.-smoothstep(.20,.41,abs(uv.x-.49)))
+                *smoothstep(.12,.22,uv.y)*(1.-smoothstep(.34,.48,uv.y));
+              uv.y-=.057*floorMask;
+            #endif
+            gl_FragColor=vec4(texture2D(uPlate,(uv-.5)*uRatio+.5).rgb,1.);
           }`,
       });
       const plateScene=new T.Scene();
@@ -295,7 +288,7 @@
           }`,
       });
       resources.push(cap);
-      const rim=options.gift?material({color:0xe9bc67,roughness:.29,metalness:.32,envMapIntensity:1.12,side:T.DoubleSide})
+      const rim=options.gift?material({color:0xe4b66b,roughness:.32,metalness:.28,envMapIntensity:1.15,side:T.DoubleSide})
         :material({color:winter?0xc3944d:0xbfa5b2,roughness:.29,metalness:.52,envMapIntensity:.72});
       const liner=material({color:options.gift?0xf0d5a6:0xdebfb4,roughness:.57});
       const wrapping=options.gift?makeShader({
@@ -314,7 +307,7 @@
             vec2 pattern=vec2(atan(vLocal.z,vLocal.x)*.7,vLocal.y)*22.;
             float stitch=1.-smoothstep(.04,.13,length(fract(pattern)-.5));
             vec3 rgb=tone*light+fold*vec3(.13,.023,.036)
-                +glance*center*vec3(.08,.035,.029)
+                +glance*center*vec3(.095,.047,.029)
                 +vec3(.07,.015,.016)*stitch+(grain(vLocal)-.5)*.014;
             gl_FragColor=vec4(rgb,1.);
             #include <encodings_fragment>
@@ -333,6 +326,11 @@
       add('liner',liner,lid);
       const slip=add('scroll',paper,scene);
       const forward=camera.getWorldDirection(new T.Vector3()).negate();
+      if(options.gift){
+        // Move along the ground plane to lift the composition and the shadow together.
+        const groundToward=forward.clone().setY(0).normalize();
+        jar.position.addScaledVector(groundToward,-1.80);
+      }
       const viewRotation=camera.quaternion.clone();
       const lipRotation=new T.Quaternion();
       const turn=new T.Quaternion();
@@ -346,11 +344,11 @@
       const lineOfSight=new T.Vector3();
       slip.visible=false;
       scene.add(new T.HemisphereLight(winter?0xffefd2:0xfff3f4,winter?0x567b66:0x745967,.62));
-      const key=new T.DirectionalLight(winter?0xffdb9e:0xffeee3,winter?.85:.72);
+      const key=new T.DirectionalLight(options.gift?0xffd69a:winter?0xffdb9e:0xffeee3,options.gift?1.02:winter?.85:.72);
       key.position.set(-3,6,4);
       const rimLight=new T.DirectionalLight(winter?0xbfe4c7:0xffd9e9,.41);
       rimLight.position.set(4,4,-3);
-      const bounce=new T.DirectionalLight(0xfff5fa,.19);
+      const bounce=new T.DirectionalLight(options.gift?0xffe6c6:0xfff5fa,options.gift?.27:.19);
       bounce.position.set(3,1,5);
       scene.add(key,rimLight,bounce);
 
@@ -364,14 +362,14 @@
           float edge=exp(-pow((d-.74)/.34,2.));
           float core=exp(-d*d*1.88);
           float contact=exp(-pow((d-.83)/.14,2.));
-          float a=(.19*edge+.26*core+.21*contact)*strength;
+          float a=(${options.gift?'.16*edge+.42*core+.29*contact':'.19*edge+.26*core+.21*contact'})*strength;
           gl_FragColor=vec4(.135,.083,.112,a);
           #include <encodings_fragment>
         }`,
       });
       const shadow = new T.Mesh(shadowGeometry,shadowMaterial);
       shadow.rotation.x=-Math.PI/2;
-      shadow.position.set(jar.position.x+.04,.004,-.04);
+      shadow.position.set(jar.position.x+.04,.004,jar.position.z-.04);
       scene.add(shadow);
       resources.push(shadowGeometry,shadowMaterial);
 
@@ -387,7 +385,7 @@
         resources.push(target);
         glass=makeShader({
           uniforms:{uOpaque:{value:target.texture},uSize:{value:uSize},uPlate:{value:plate},uRatio:plateMaterial.uniforms.uRatio,uCrop:plateMaterial.uniforms.uCrop},
-          defines:{OPTICAL_PROFILE:opticalProfile,...(winter?{CHRISTMAS:1}:{})},vertexShader:vertex,fragmentShader:glassShader,
+          defines:winter?{CHRISTMAS:1}:{},vertexShader:vertex,fragmentShader:glassShader,
         });
       }
       if(glass!==wrapping)resources.push(glass);
@@ -474,22 +472,41 @@
         frames++;
       }
 
-      const lidBounds=new T.Box3();
+      parts.glass.computeBoundingBox();
+      const bodyTop=parts.glass.boundingBox.max.y;
+      const lidCorners=[];
+      for(const mesh of lid.children){
+        mesh.geometry.computeBoundingBox();
+        const {min,max}=mesh.geometry.boundingBox;
+        for(const x of [min.x,max.x])
+          for(const y of [min.y,max.y])
+            for(const z of [min.z,max.z])lidCorners.push(new T.Vector3(x,y,z));
+      }
+      const cameraRight=new T.Vector3(1,0,0).applyQuaternion(camera.quaternion);
       const lidPoint=new T.Vector3();
       const lidShift=new T.Vector3();
-      const lidOrigin=new T.Vector3();
-      function projectLid() {
-        jar.updateMatrixWorld(true);
-        lidBounds.makeEmpty();
-        for(const mesh of lid.children) {
-          if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
-          const bounds=mesh.geometry.boundingBox;
-          for(const x of [bounds.min.x,bounds.max.x])
-            for(const y of [bounds.min.y,bounds.max.y])
-              for(const z of [bounds.min.z,bounds.max.z])
-                lidBounds.expandByPoint(lidPoint.set(x,y,z).applyMatrix4(mesh.matrixWorld).project(camera));
+      const jarRotationInverse=new T.Quaternion();
+      function keepLidClear() {
+        let bottom=Infinity;
+        for(const corner of lidCorners)
+          bottom=Math.min(bottom,lidPoint.copy(corner).applyQuaternion(lid.quaternion).y);
+        lid.position.y=Math.max(lid.position.y,bodyTop+.045-bottom);
+
+        // A screen correction must also stay in the jar's horizontal plane.
+        lid.updateWorldMatrix(true,false);
+        let left=Infinity,right=-Infinity;
+        for(const corner of lidCorners){
+          const x=lidPoint.copy(corner).applyMatrix4(lid.matrixWorld).project(camera).x;
+          left=Math.min(left,x);
+          right=Math.max(right,x);
         }
-        return lidBounds;
+        const dx=Math.max(0,-.96-left)-Math.max(0,right-.96);
+        if(dx){
+          const viewWidth=(camera.right-camera.left)*camera.view.width/camera.view.fullWidth;
+          lidShift.copy(cameraRight).applyQuaternion(jarRotationInverse).setY(0);
+          const projection=lidPoint.copy(lidShift).applyQuaternion(jar.quaternion).dot(cameraRight);
+          if(projection>.1)lid.position.addScaledVector(lidShift,dx*viewWidth/(2*jar.scale.x*projection));
+        }
       }
 
       function setPose(pose) {
@@ -501,17 +518,15 @@
         jar.position.y+=pose.raise||0;
         jar.scale.setScalar(pose.scale??1);
         jar.rotation.set(pose.pitch||0,pose.yaw||0,pose.roll||0);
-        lid.position.set(initialLid.x+(pose.lidX||0),initialLid.y+(pose.lidY||0),initialLid.z+(pose.lidZ||0));
+        lid.position.copy(initialLid);
+        lid.position.y+=pose.lidLift||0;
         lid.rotation.set(pose.lidTilt||0,pose.lidTwist||0,pose.lidRoll||0);
-        if (pose.lidY) {
-          const bounds=projectLid();
-          const dx=Math.max(0,-.97-bounds.min.x)-Math.max(0,bounds.max.x-.97);
-          const dy=Math.max(0,-.97-bounds.min.y)-Math.max(0,bounds.max.y-.97);
-          if(dx||dy){
-            lidOrigin.set(0,0,0).unproject(camera);
-            lidShift.set(dx,dy,0).unproject(camera);
-            lid.position.add(jar.worldToLocal(lidShift).sub(jar.worldToLocal(lidOrigin)));
-          }
+        if(pose.lidAway){
+          jarRotationInverse.copy(jar.quaternion).invert();
+          lidShift.copy(cameraRight).multiplyScalar(pose.lidSide)
+            .addScaledVector(forward,-pose.lidAway).applyQuaternion(jarRotationInverse).setY(0);
+          lid.position.add(lidShift);
+          keepLidClear();
         }
         slip.visible=Boolean(pose.scroll);
         if (pose.flight) {
