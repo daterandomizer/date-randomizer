@@ -16,15 +16,15 @@
   "aspect": 0.4612676056338028,
   "jar": [
     -0.13,
-    0.0,
-    0.0
+    0,
+    0
   ],
   "lid": [
-    0.0,
+    0,
     2.3499999,
-    0.0
+    0
   ],
-  "paperObjects": 32,
+  "paperObjects": 31,
   "parts": {
     "glass": {
       "offset": 0,
@@ -34,32 +34,32 @@
     },
     "paper": {
       "offset": 131952,
-      "vertices": 2830,
-      "indices": 16596,
+      "vertices": 31279,
+      "indices": 142848,
       "colors": true
     },
     "cap": {
-      "offset": 207594,
+      "offset": 886834,
       "vertices": 960,
       "indices": 5748,
       "colors": false
     },
     "rim": {
-      "offset": 230610,
+      "offset": 909850,
       "vertices": 432,
       "indices": 2580,
       "colors": false
     },
     "liner": {
-      "offset": 240954,
+      "offset": 920194,
       "vertices": 320,
       "indices": 1908,
       "colors": false
     },
     "scroll": {
-      "offset": 248610,
-      "vertices": 114,
-      "indices": 444,
+      "offset": 927850,
+      "vertices": 1831,
+      "indices": 8928,
       "colors": true
     }
   }

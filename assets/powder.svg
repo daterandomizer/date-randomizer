@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 23" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="ice" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".42" stop-color="#fffefa"/><stop offset=".7" stop-color="#e2eff7"/><stop offset="1" stop-color="#9ebed5"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#ice)" d="M1 14Q3 7 13 7T28 5Q38 0 48 5Q51 7 58 6T70 8Q79 7 87 9Q105 9 111 11Q109 13 100 13L75 13Q69 13 68 16Q66 19 63 16Q61 13 56 13L37 14Q31 14 31 18Q30 24 26 21Q24 20 24 17Q23 14 18 14Q9 14 4 16Q1 17 1 14ZM145 11Q160 7 177 9T198 8Q211 4 225 7T248 6Q264 1 269 4Q275 2 284 5Q291 8 299 7Q308 8 309 14Q309 16 302 15Q289 13 285 16Q284 20 281 20Q279 19 278 16Q276 13 268 13Q258 12 253 14T246 15Q243 13 235 13Q219 12 210 14Q206 19 203 15Q201 13 197 13Q151 12 145 11Z"/>
+ <path fill="#fff" d="M3 11Q5 7 15 7Q23 7 30 4Q39 0 51 6Q38 4 30 7Q25 9 14 9ZM236 8Q248 7 259 3Q276 1 286 6Q273 4 263 6Q249 10 236 8"/>
+ <g fill="#fff"><circle cx="89" cy="5" r="1"/><circle cx="239" cy="4" r="1.3"/><circle cx="21" cy="18" r="1.2"/><circle cx="290" cy="17" r=".9"/></g>
+</svg>

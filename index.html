@@ -6,10 +6,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" href="data:,">
-    <meta name="application-version" content="2.2.3">
+    <meta name="application-version" content="2.3.0">
     <meta name="main-content-version" content="main-romantic-1.0.0">
     <meta name="holiday-content-version" content="holiday-romantic-1.0.0">
-    <title>Рандомайзер Свиданий · 2.2.3</title>
+    <title>Свидание наугад · Date Randomizer 2.3.0</title>
     <style>
         html, body { background-color:#fff7f9 }
         #launch-screen {
@@ -37,8 +37,8 @@
             window.NY_THEME = on;
             if (on) document.documentElement.classList.add('theme-newyear');
             window.launchArt = on
-                ? ['assets/CHRISTMAS_JAR_POSTER.webp?v=glass-baee3ae1a5f1', 'assets/CHRISTMAS_PLATE.webp']
-                : ['assets/ROMANTIC_JAR_POSTER.webp?v=glass-46dd2ffe911e', 'assets/ROMANTIC_PLATE.webp'];
+                ? ['assets/snow.webp', 'assets/winter.webp']
+                : ['assets/rose.webp', 'assets/sunset.webp'];
             window.launchImages = window.launchArt.map(src => {
                 const image = new Image();
                 image.fetchPriority = 'high';
@@ -57,7 +57,7 @@
     </script>
     <link rel="stylesheet" href="src/surfaces.css" integrity="sha384-+lrev0FvnFHW0NcBJXZ1ZA5Zs2V57GlFmMGr+wzTIkbO4wLyFM3qnklNBa6Li3EA">
     <link rel="stylesheet" href="src/optical.css" integrity="sha384-rsCnqxWKlKdeMDwdxVyKpllEwa+iVqGO+9qoYZXL/6a2Y19wYB3BSv6YehLJVmf0">
-    <script src="src/jar-scene.js?v=glass-4e8712a07d2c" integrity="sha384-DSKLpeN3kFf8Eu5SNQIAkssMBzEtO4TKVW51z0dPS2jvf9vTMHQjThljk10YB73d" defer></script>
+    <script src="src/jar-scene.js?v=230-65AcTlJ1oM" integrity="sha384-65AcTlJ1oM1aaH7MPLtCdTvhhirq2IlBYxvWlX9or2RsLcOiMpq4xXgkAKQerZYR" defer></script>
     <script src="src/experience.js?v=glass-4af9769a48fe" integrity="sha384-dXB3jAUsh8DrftIJlKls8zEgIkuTtXQJiPnqx28wwmlTh9XxXngVnPpaDDZes7v6" defer></script>
     <link rel="stylesheet" href="src/motion.css?v=201i2" integrity="sha384-0XMkeopHlSJT5L26DOxRcYCaWSpfUF934iDNfVNyhBOSid5eCbi+NP2+uWSnoPwx">
     <link rel="stylesheet" href="src/color.css" integrity="sha384-Ffew4XRb9mqeULvFuOjjnVuUynuO/TMdBelJFXXCv3F2eQJ9nc7Gx1w1cyrv16Kf">
@@ -65,10 +65,10 @@
     <link rel="stylesheet" href="src/liquid.css" integrity="sha384-IrJC8gPP1nimszD37LNYghz4j4rZCGywQqLV0fpFqMEN6kMuemohsVWuAFztlvEr">
     <link rel="stylesheet" href="src/atmosphere.css?v=glass-59d4e3fd85f9" integrity="sha384-YtnEQDb8As+aoXUh3eIsyGK7soRmkmBHAdlB0iUZC3O0TC96qW6A8EdxuAhuguMm">
     <link rel="stylesheet" href="pilot/paper.css?v=221-3d7086042f03" integrity="sha384-5d/PZ1ulD7r0jIkexa4qziQgf2hPZytFDkrITBjtn5sPd3snr8wmx3FoHxeym33p">
-    <script src="src/atmosphere.js?v=220-8d078115d902" integrity="sha384-Can2T6PcxbECPiYuf+hIG/EsXKk/k7I1ogy5zBC0I6xFOHepYZAJ+VLjC2PlEPWt" defer></script>
+    <script src="src/atmosphere.js?v=230-hREYYEpSXX" integrity="sha384-hREYYEpSXXjJmHZ4bDHdq77Arpfnn9pE00Vri3mEkGLs3ZCXNHGthm0pc2gPWegr" defer></script>
     <script src="src/motion-system.js?v=220-b312a6406535" integrity="sha384-vnF7x0PU9T/CAg0nzUwGDSt4kPmyqqvaSBZzDAoJwYtzZADFTH/PAsJyhbbOLmVe" defer></script>
     <link rel="stylesheet" href="filters/panel.css?v=220-7ea9cbcaf109" integrity="sha384-GvStSSbJKBzAVs3EpcuFJ1kf1F+N4i1HVeRcRiQb5r+ALbcTkQnNH/XVqoNGNulR">
-</head>
+<link rel="stylesheet" href="css"></head>
 <body>
     <div id="launch-screen" role="status" aria-label="Загрузка Date Randomizer">
         <svg viewBox="0 0 80 80" aria-hidden="true">
@@ -110,7 +110,16 @@
 
     <svg width="0" height="0" style="position: absolute;">
         <defs>
-            <symbol id="icon-heart" viewBox="0 0 24 24">
+            <symbol viewBox="0 0 24 24" id="dr-brand"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.8 19.2C6 16.4-.7 11 1.8 6.7 3.2 4.4 6.3 4 8.7 6.5c2.7-2.7 6-1.6 6.9.9 1.4 3.8-3.4 8.6-6.8 11.8Z" stroke="none" fill="currentColor" transform="rotate(-12 9 12)"/><path d="M16.2 19.9C13.4 17.6 8.9 14.1 9.8 11c.8-2.8 4.2-3.4 6.3-.9 2.4-2.6 5.9-1.7 6.2 1.2.4 2.9-3.5 6.4-6.1 8.6Z" transform="rotate(13 16 15)"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-jar"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="3.5" rx="1.7"/><path d="M6.5 6v1.8A4.8 4.8 0 0 0 4 12v6a3.5 3.5 0 0 0 3.5 3.5h9A3.5 3.5 0 0 0 20 18v-6a4.8 4.8 0 0 0-2.5-4.2V6"/><path d="M12 17.8c-2.5-1.9-4.9-3.9-3.8-5.8.9-1.4 2.9-1.3 3.8 0 1-1.3 2.9-1.4 3.8 0 1.1 1.9-1.5 4-3.8 5.8" fill="currentColor" stroke="none"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-note"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14.8" rx="3"/><path d="m3.3 7 6.8 5.2m3.8 0L20.7 7"/><path d="M12 16c-2-1.8-3.6-3.1-3-4.6.7-1.4 2.4-1.3 3-.1.8-1.2 2.5-1.3 3 .1.5 1.5-1.1 3-3 4.6Z" stroke-width=".7" fill="currentColor"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-pen"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5h-7a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3V11"/><path d="M19.2 2.5a1.8 1.8 0 0 1 2.4 2.7l-9.4 9.3-3.6.9.9-3.5Z"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-filter"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-arrow"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-link"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.8a4.5 4.5 0 0 0 6.6.1l3.2-3.2a4.6 4.6 0 1 0-6.5-6.5l-1.8 1.7M14 10a4.5 4.5 0 0 0-6.6-.1l-3.2 3.3a4.6 4.6 0 0 0 6.5 6.5l1.8-1.8"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-repeat"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 3.8v5.6H9M3.7 9a9 9 0 1 1-.2 5.8"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-x"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13m0-13-13 13"/></g></symbol>
+<symbol viewBox="0 0 24 24" id="dr-star"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 0C11.3 9.6 10 11 1 12c9 1 10.3 2.4 11 12 .8-9.6 2-11 11-12C14 11 12.8 9.6 12 0" fill="currentColor" stroke="none"/></g></symbol><symbol id="icon-heart" viewBox="0 0 24 24">
                 <path fill="currentColor" d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/>
             </symbol>
             <symbol id="icon-dice" viewBox="0 0 24 24">
@@ -173,30 +182,23 @@
             <i class="garland-light"></i><i class="garland-light"></i><i class="garland-light"></i>
             <i class="garland-light"></i><i class="garland-light"></i>
         </div>
-        <div class="header">
-            <p class="wordmark" lang="en">Date Randomizer</p>
-            <h1><span class="title-optical">Рандомайзер</span> <span class="title-optical">свиданий</span></h1>
-        </div>
+        <div class="mast"><svg class="icon" aria-hidden="true"><use href="#dr-brand"/></svg><span lang="en">Date Randomizer</span></div><div class="header"><h1><span class="line1">Свидание</span> <em>наугад</em></h1></div>
         <div class="ny-countdown ny-only" id="ny-countdown"></div>
 
         <div class="card">
             <div id="main-tab" class="tab-content active">
-                <div class="mode-switch">
+                <div class="mode-switch" hidden>
                     <button class="mode-btn active" data-mode="preset" type="button" onclick="safe(switchMode)('preset', event)">Готовые идеи</button>
                     <button class="mode-btn" data-mode="custom" type="button" onclick="safe(switchMode)('custom', event)">Мои идеи</button>
                 </div>
 
                 <div class="optical-tools">
-                    <button id="open-filters" type="button" aria-haspopup="dialog" aria-controls="preset-filters">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#f8e9ed"/><circle cx="15" cy="17" r="2" fill="#f8e9ed"/></svg>
-                        Фильтры
-                    </button>
+                    <button id="open-filters" type="button" aria-haspopup="dialog" aria-controls="preset-filters"><svg class="icon" aria-hidden="true"><use href="#dr-filter"/></svg><span>Фильтры</span><strong hidden></strong></button><button id="back-preset" hidden>Все идеи</button>
                     <span id="filter-count" role="status" aria-live="polite"></span>
-                </div>
-
+                <button class="conditions" hidden></button></div>
 
                 <div class="jar-container spatial-stage" id="jar-stage">
-                    <canvas class="scene-viewport" id="optical-canvas" role="img" aria-label="Трёхмерная банка с записками"></canvas>
+                    <div class="glints" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg></div><canvas class="scene-viewport" id="optical-canvas" role="img" aria-label="Трёхмерная банка с записками"></canvas>
                     <div class="stage-fallback" aria-hidden="true">
                         <svg class="icon"><use href="#optical-gift"/></svg>
                         <span>3D-банка доступна не везде — идеи работают как обычно</span>
@@ -205,14 +207,14 @@
                         <div class="stage-fallback no-js"><span>Для выбора идеи включите JavaScript</span></div>
                     </noscript>
                     <div class="note-overlay hidden" id="note" tabindex="-1">
-                        <div class="note-text" id="note-text"></div>
+                        <div class="letterhead"><svg class="icon" aria-hidden="true"><use href="#dr-brand"/></svg><span>Для двоих</span></div><div class="note-text" id="note-text"></div>
                         <div class="note-actions">
                         <button class="remove-idea-btn hidden" id="remove-btn" type="button" aria-label="Убрать эту идею" onclick="safe(removeCurrentIdea)()">
                             <svg class="icon" aria-hidden="true"><use href="#optical-removed"/></svg>
                             Убрать
                         </button>
-                        <button class="pilot-close" id="pilot-share" type="button" aria-label="Скопировать ссылку" hidden>Ссылка</button>
-                        <button class="pilot-close hidden" id="pilot-close" type="button">Закрыть</button>
+                        <button class="pilot-close" id="pilot-share" type="button" aria-label="Скопировать ссылку" hidden><svg class="icon" aria-hidden="true"><use href="#dr-link"/></svg>Скопировать ссылку</button>
+                        <button class="pilot-close hidden" id="pilot-close" type="button" aria-label="Закрыть записку"><svg class="icon" aria-hidden="true"><use href="#dr-x"/></svg></button>
                         <input id="pilot-share-url" type="url" readonly aria-label="Ссылка на записку для ручного копирования" hidden>
                         </div>
                     </div>
@@ -220,7 +222,7 @@
 
                 <div class="randomize-wrap">
                     <button class="randomize-btn" type="button" onclick="safe(randomize)()">
-                        <svg class="icon-lg"><use href="#optical-action"/></svg>
+                        <svg class="icon" aria-hidden="true"><use href="#dr-note"/></svg>
                         <span>Вытянуть записку</span>
                     </button>
                 </div>
@@ -228,16 +230,10 @@
 
             <section id="newyear-tab" class="tab-content ny-only">
                 <div class="jar-container spatial-stage" id="ny-stage">
-                    <canvas class="scene-viewport" id="jar-canvas" role="img" aria-label="Трёхмерный новогодний подарок"></canvas>
+                    <div class="glints" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg><svg class="icon" aria-hidden="true"><use href="#dr-star"/></svg></div><canvas class="scene-viewport" id="jar-canvas" role="img" aria-label="Трёхмерный новогодний подарок"></canvas>
                 </div>
                 <header class="winter-title">
-                    <p class="section-brand" lang="en">Date Randomizer</p>
-                    <h2>Новый год</h2>
-                    <div class="filter-holiday-tools">
-                        <p><span id="ny-total"></span><br><span id="ny-available" role="status"></span></p>
-                        <button id="open-holiday-filters" type="button" aria-haspopup="dialog" aria-controls="preset-filters" aria-expanded="false">Фильтры</button>
-                    </div>
-                </header>
+                    <h2><span class="line1">Зимний</span> <em>сюрприз</em></h2><div class="filter-holiday-tools"><span id="ny-total" hidden></span><span id="ny-available" role="status"></span><button id="open-holiday-filters" type="button" aria-haspopup="dialog" aria-controls="preset-filters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#dr-filter"/></svg><span>Фильтры</span><strong hidden></strong></button><button class="conditions" hidden></button></div></header>
                 <div class="randomize-wrap">
                     <button class="randomize-btn ny-draw-btn" type="button" onclick="safe(randomizeNewYear)()">
                         <svg class="icon-lg" aria-hidden="true"><use href="#optical-gift"/></svg>
@@ -247,23 +243,23 @@
             </section>
 
             <section id="custom-tab" class="tab-content journal">
-                <header class="section-title"><span class="section-brand" lang="en">Date Randomizer</span><h2>Свои идеи</h2></header>
+                <header class="section-title"><h2>Мои идеи</h2><p>Запишите всё, что хочется попробовать вдвоём. Банка выберет одну из ваших идей.</p></header>
                 <div class="custom-input-group">
-                    <input type="text" class="custom-input" id="custom-idea-input" placeholder="Ваша идея..."
+                    <input type="text" class="custom-input" id="custom-idea-input" placeholder="Например, пикник"
                            maxlength="500" enterkeyhint="done" autocomplete="off" aria-label="Ваша идея">
                     <button class="add-btn" type="button" onclick="safe(addCustomIdea)()">Добавить</button>
                 </div>
                 <div class="custom-error hidden" id="custom-error" role="alert"></div>
-                <ul class="custom-list" id="custom-list">
+                <button id="own-draw" hidden><svg class="icon" aria-hidden="true"><use href="#dr-note"/></svg>Вытянуть из своих</button><ul class="custom-list" id="custom-list">
                 </ul>
                 <div class="empty-message" id="custom-empty">
-                    <svg class="empty-icon" aria-hidden="true"><use href="#optical-own"/></svg>
-                    <h3>Список пока пуст</h3><p>Добавьте идею для следующего свидания.</p>
+                    <svg class="empty-icon" aria-hidden="true"><use href="#dr-pen"/></svg>
+                    <h3>Здесь будут ваши записки</h3><p>Начните с того, о чём давно мечтали.</p>
                 </div>
             </section>
 
             <section id="history-tab" class="tab-content journal">
-                <header class="section-title"><span class="section-brand" lang="en">Date Randomizer</span><h2>История</h2></header>
+                <header class="section-title"><h2>История</h2></header><div class="subnav"><button aria-pressed="true" onclick="switchTab('history',event)">Все записки</button><button aria-pressed="false" onclick="switchTab('removed',event)">Удалённые</button></div>
                 <ul class="history-list" id="history-list">
                 </ul>
                 <div class="empty-message" id="history-empty">
@@ -273,7 +269,7 @@
             </section>
 
             <section id="removed-tab" class="tab-content journal">
-                <header class="section-title"><span class="section-brand" lang="en">Date Randomizer</span><h2>Удалённые</h2></header>
+                <header class="section-title"><h2>История</h2></header><div class="subnav"><button aria-pressed="false" onclick="switchTab('history',event)">Все записки</button><button aria-pressed="true" onclick="switchTab('removed',event)">Удалённые</button></div>
                 <ul class="custom-list" id="removed-list">
                 </ul>
                 <div class="empty-message" id="removed-empty">
@@ -287,23 +283,23 @@
     <nav class="tabs optical-dock" aria-label="Разделы">
                 <span class="dock-optics" aria-hidden="true"></span>
                 <span class="dock-track" aria-hidden="true"></span>
-                <button class="tab active" data-tab="main" type="button" aria-label="Рандом" onclick="safe(switchTab)('main', event)">
-                    <svg class="icon" aria-hidden="true"><use href="#optical-dice"/></svg>
-                    <span class="tab-text">Рандом</span>
+                <button class="tab active" data-tab="main" type="button" aria-label="Банка" onclick="safe(switchTab)('main', event)">
+                    <svg class="icon" aria-hidden="true"><use href="#dr-jar"/></svg>
+                    <span class="tab-text">Банка</span>
                 </button>
                 <button class="tab tab-ny ny-only" data-tab="newyear" type="button" onclick="safe(switchTab)('newyear', event)">
                     <svg class="icon" aria-hidden="true"><use href="#optical-gift"/></svg>
-                    <span class="tab-text">Новый год</span>
+                    <span class="tab-text">Подарок</span>
                 </button>
-                <button class="tab" data-tab="custom" type="button" aria-label="Свои идеи" onclick="safe(switchTab)('custom', event)">
-                    <svg class="icon" aria-hidden="true"><use href="#optical-own"/></svg>
-                    <span class="tab-text">Свои</span>
+                <button class="tab" data-tab="custom" type="button" aria-label="Мои идеи" onclick="safe(switchTab)('custom', event)">
+                    <svg class="icon" aria-hidden="true"><use href="#dr-pen"/></svg>
+                    <span class="tab-text">Мои идеи</span>
                 </button>
                 <button class="tab" data-tab="history" type="button" aria-label="История" onclick="safe(switchTab)('history', event)">
                     <svg class="icon" aria-hidden="true"><use href="#optical-history"/></svg>
                     <span class="tab-text">История</span>
                 </button>
-                <button class="tab" data-tab="removed" type="button" aria-label="Удалённые" onclick="safe(switchTab)('removed', event)">
+                <button class="tab" hidden data-tab="removed" type="button" aria-label="Удалённые" onclick="safe(switchTab)('removed', event)">
                     <svg class="icon" aria-hidden="true"><use href="#optical-removed"/></svg>
                     <span class="tab-text">Удалённые</span>
                 </button>
@@ -315,7 +311,7 @@
         <div class="filters-grip" aria-hidden="true"></div>
         <header class="optical-sheet-head">
             <h2 id="filter-title">Фильтры</h2>
-            <button id="filters-close" type="button" aria-label="Закрыть фильтры">×</button>
+            <button id="filters-close" type="button" aria-label="Закрыть фильтры"><svg class="icon" aria-hidden="true"><use href="#dr-x"/></svg></button>
         </header>
         <div class="filter-scroll">
             <div id="filter-groups"></div>
@@ -589,11 +585,7 @@
         function refreshVisibleCount() {
             const available = currentMode === 'preset' ? selectionEntries('preset').length : customIdeas.length;
             const counter = document.getElementById('filter-count');
-            const total = filterCatalogs.preset.length;
-            const text = currentMode === 'preset'
-                ? (available === total && total ? total + ' ' + ruPlural(total,'идея','идеи','идей') + ' в коллекции'
-                    : (available ? 'Подходит ' + available + ' из ' + total : 'Подходящих идей нет'))
-                : 'Свои идеи: ' + available;
+            const text = countText(available) + (currentMode==='custom' ? ' из вашего списка' : ' в банке');
             if (counter.textContent !== text) { counter.textContent = text; DRMotion.count(counter); }
             counter.dataset.count = available;
             return available;
@@ -605,7 +597,7 @@
             const flake = '<svg class="icon" aria-hidden="true"><use href="#icon-snowflake"/></svg>';
             const now = DRFilters.now();
             if (now.getMonth() === 0 && now.getDate() <= 14) {
-                el.innerHTML = `${flake}<span>С Новым годом! Пусть он будет полон свиданий</span>${flake}`;
+                el.innerHTML = `${flake}<span>С Новым годом!</span>${flake}`;
                 return;
             }
             const target = new Date(now.getFullYear() + 1, 0, 1);
@@ -622,6 +614,78 @@
             }
             el.innerHTML = `${flake}<span>${text}</span>${flake}`;
         }
+
+        function countText(n){
+    return String(n).replace(/(\d)(?=\d{3}$)/,'$1\u202f')+' '+ruPlural(n,'идея','идеи','идей');
+}
+function styleHome(){
+    const own=currentMode==='custom';
+    document.querySelector('#back-preset').hidden=!own;
+    document.querySelector('#own-draw').hidden=!customIdeas.length;
+    const headline=document.querySelector('.header h1');
+    headline.querySelector('.line1').textContent=own?'Из ваших':'Свидание';
+    headline.querySelector('em').textContent=own?'идей':'наугад';
+    for (const [kind,id] of [['preset','main'],['newyear','newyear']]) {
+        const section=document.querySelector('#'+id+'-tab');
+        const trigger=section.querySelector('[aria-controls="preset-filters"]');
+        const list=section.querySelector('.conditions');
+        const values=appliedFilters[kind];
+        const chosen=DRFilters.keys.filter(k=>values[k]!=='all').map(k=>DRFilters.dimensions[k].values[values[k]]);
+        const badge=trigger.querySelector('strong');
+        badge.hidden=!chosen.length;
+        badge.textContent=chosen.length;
+        list.hidden=!chosen.length||(kind==='preset'&&own);
+        list.textContent=chosen.slice(0,3).join(' · ')+(chosen.length>3?'  +'+(chosen.length-3):'');
+        list.setAttribute('aria-label','Изменить условия. '+chosen.join(', '));
+    }
+}
+function setupInterface(){
+    const root=document.documentElement;
+    const note=document.querySelector('#note');
+    document.querySelectorAll('.conditions').forEach(button=>button.onclick=()=>filterSheet.open());
+    document.querySelector('#back-preset').onclick=()=>{resetNote();switchMode('preset');optical.resetPose()};
+    document.querySelector('#own-draw').onclick=()=>{
+        if(!customIdeas.length)return;
+        switchTab('main');switchMode('custom');requestAnimationFrame(randomize);
+    };
+    function paperMode(){
+        const reading=!note.classList.contains('hidden')&&note.classList.contains('show');
+        root.classList.toggle('reading',reading);
+        if(reading){
+            document.querySelector('#pilot-close').classList.remove('hidden');
+            const tags={guided:'Сценарий',interactive:'Игра для двоих',simple:'Идея для двоих'};
+            note.querySelector('.letterhead span').textContent=tags[note.dataset.format] || (currentMode==='custom'?'Ваша записка':'Для двоих');
+        }
+        for(const [sel,label,id] of [['#main-tab','Вытянуть записку','dr-note'],['#newyear-tab','Открыть подарок','optical-gift']]){
+            const btn=document.querySelector(sel+' .randomize-btn');
+            btn.querySelector('span').textContent=reading?'Ещё одну записку':label;
+            btn.querySelector('use').setAttribute('href',reading?'#dr-repeat':'#'+id);
+        }
+    }
+    new MutationObserver(paperMode).observe(note,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&!note.classList.contains('pilot-card')&&root.classList.contains('reading'))closeSeasonalNote();
+    });
+    document.querySelector('.tab[data-tab=main]').addEventListener('click',()=>{
+        if(currentTab==='main'&&currentMode==='custom'&&!isDrawBusy()){
+            resetNote();switchMode('preset');optical.resetPose();
+        }
+    });
+    for(const canvas of document.querySelectorAll('.scene-viewport')){
+        let origin;
+        canvas.addEventListener('pointerdown',e=>{origin=[e.clientX,e.clientY]});
+        canvas.addEventListener('pointercancel',()=>origin=null);
+        canvas.addEventListener('pointerup',e=>{
+            const rect=canvas.parentElement.getBoundingClientRect();
+            const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+            if(origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<5&&
+                x>.23&&x<.77&&y>.38&&y<.73&&!isDrawBusy()&&!root.classList.contains('reading')){
+                canvas.closest('.tab-content').querySelector('.randomize-btn').click();
+            }
+            origin=null;
+        });
+    }
+}
 
         function initNewYearTheme() {
             updateCountdown();
@@ -667,7 +731,7 @@
             if (currentTab !== tabName) {
                 optical?.interrupt();
                 giftOptical?.interrupt();
-                if (document.getElementById('note').classList.contains('pilot-card')) resetNote();
+                resetNote(); if(currentMode==='custom')switchMode('preset');
             }
             const dialog = document.getElementById('preset-filters');
             if (dialog.open) filterSheet?.close(true);
@@ -684,6 +748,11 @@
 
             // Ряд вкладок прокручивается к выбранной, иначе на узком экране
             // активная вкладка оказывается обрезанной краем карточки.
+            if(tabName==='removed'){
+                btn.classList.remove('active');btn.setAttribute('aria-selected','false');
+                const item=document.querySelector('.tab[data-tab=history]');
+                item.classList.add('active');item.setAttribute('aria-selected','true');
+            }
             scrollTabsTo(btn);
             DRMotion.dock();
 
@@ -749,7 +818,7 @@
                 mainBtn.setAttribute('aria-disabled', busy ? 'true' : 'false');
                 mainBtn.title = noBase
                     ? 'Локальная коллекция не загрузилась'
-                    : (empty ? (currentMode === 'custom' ? 'Добавьте свои идеи на вкладке «Свои»' : 'Нет идей для этих фильтров') : '');
+                    : (empty ? (currentMode === 'custom' ? 'Добавьте свои идеи на вкладке «Мои идеи»' : 'Нет идей для этих фильтров') : '');
             }
             if (nyBtn) {
                 const total = seasonalCards().length;
@@ -759,14 +828,14 @@
                 const available = selectionEntries('newyear',undefined,date).length;
                 const empty = available === 0;
                 const count = document.getElementById('ny-available');
-                const label = available ? 'Сейчас доступно ' + available + ' ' + ruPlural(available,'свидание','свидания','свиданий')
-                    : 'Сейчас нет доступных свиданий';
+                const label='Доступно '+available+' из '+total+' идей';
                 if (count.textContent !== label) count.textContent = label;
                 count.dataset.count = available;
                 nyBtn.disabled = busy;
                 nyBtn.classList.toggle('no-ideas', empty);
                 nyBtn.title = empty ? 'Нет новогодних идей' : '';
             }
+            styleHome();
         }
 
         function showNote(note) {
@@ -790,7 +859,7 @@
         function pickIdea(kind,date) {
             const pool = buildPool(kind,date);
             if (pool.length) return pool[Math.floor(Math.random() * pool.length)];
-            if (kind === 'custom') return {error:'Добавьте свои идеи на вкладке «Свои»'};
+            if (kind === 'custom') return {error:'Добавьте свои идеи на вкладке «Мои идеи»'};
             if (kind === 'preset' && !filterCatalogs.preset.length) return {error:'Основная коллекция не загрузилась.'};
             return {error:'Нет идей с такими фильтрами'};
         }
@@ -932,11 +1001,11 @@
             const removeBtn = document.getElementById('remove-btn');
 
             note.classList.remove('ny-note');
-            noteText.textContent = 'Идея удалена. Найдите её во вкладке «Удалённые»';
+            noteText.textContent = 'Идея удалена. Найдите её в истории, в разделе «Удалённые»';
             note.classList.remove('medium-text', 'long-text');
             note.classList.add('short-text');
             removeBtn.classList.add('hidden');
-            announceNote('Идея удалена. Найдите её во вкладке «Удалённые»');
+            announceNote('Идея удалена. Найдите её в истории, в разделе «Удалённые»');
 
             currentIdeaId = null;
             currentIdeaKind = null;
@@ -1216,6 +1285,7 @@
                 tab.setAttribute('aria-controls', tabName + '-tab');
             });
             document.querySelectorAll('.tab-content').forEach(tc => {
+                if(tc.id==='removed-tab'){tc.setAttribute('aria-label','Удалённые идеи');tc.setAttribute('role','region');return}
                 tc.setAttribute('role', 'tabpanel');
                 tc.setAttribute('aria-labelledby', 'tab-' + tc.id.replace(/-tab$/, ''));
             });
@@ -1363,7 +1433,7 @@
         }
 
         function boot() {
-            initTelegram();
+            initTelegram(); setupInterface();
 
             function connectScene(stageId, canvasId, action, gift) {
                 return DRExperience.setup({
@@ -1440,7 +1510,7 @@
             giftOptical.activate(currentTab === 'newyear');
             const critical = [
                 ...window.launchImages.map(image => image.decode?.()),
-                document.fonts?.load('580 1rem Onest'),
+                document.fonts?.load('580 1rem Onest'),document.fonts?.load('italic 550 1rem Keepsake'),
                 document.fonts?.load('540 1rem Golos'),
             ];
             let assetDeadline;
@@ -1456,7 +1526,7 @@
                 const warmPoster = () => {
                     const poster = new Image();
                     poster.fetchPriority = 'low';
-                    poster.src = 'assets/CHRISTMAS_GIFT_POSTER.webp?v=gift-bow2';
+                    poster.src = 'assets/parcel.webp';
                     poster.decode?.().catch(() => {});
                 };
                 const schedulePoster = () => {

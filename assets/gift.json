@@ -17,12 +17,12 @@
   "jar": [
     -0.1,
     0.014,
-    0.0
+    0
   ],
   "lid": [
-    0.0,
+    0,
     1.49000001,
-    0.0
+    0
   ],
   "parts": {
     "glass": {
@@ -63,8 +63,8 @@
     },
     "scroll": {
       "offset": 291054,
-      "vertices": 450,
-      "indices": 2688,
+      "vertices": 1831,
+      "indices": 8928,
       "colors": true
     }
   }
